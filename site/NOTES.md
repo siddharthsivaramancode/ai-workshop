@@ -51,3 +51,12 @@
 - Lighthouse mobile Performance varied between runs on the test laptop: roughly 85–95, with one outlier of 71 before the last 3D change. **The "≥ 90 on every page" target is not reliably met.** Re-measure the live site.
 - No horizontal overflow at 360, 390, 768, 1024, 1440 and 1920 px. No console errors. No third-party requests.
 - Not tested: real screen readers, Safari, Firefox, physical phones.
+
+## Revised brief, December 1, 2026
+
+- **Siddharth's bio:** the brief says "conducting research in AI ethics"; `CLAUDE.md` now says frontend designer only. The repo wins, and the site follows it.
+- **"Demoed by leaders only" (Lovable, Replit):** the site does not promise this. See the Lovable row above.
+- **GSAP, Motion and React islands:** still not used (see Technical choices).
+- **Added:** the "Think twice" list from the Session 2 privacy sort, the full third outcome from `curriculum/README.md`, and the corner page index on screens 1100px and wider. The workflow is now `.github/workflows/pages.yml`.
+- **Suggestion, not on the site:** the research report recommends that an adult check every teen site before it is shared. No session plan includes this yet. Consider adding it, then say so on the Safety page.
+- **Privacy:** keep the home street name, phone number and leaders' full first names out of every file in this public repo, including search patterns and prompts.

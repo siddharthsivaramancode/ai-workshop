@@ -126,7 +126,7 @@ Restyle the safety strip and footer to fit the new world (for example, five prom
 - **Performance:** Lighthouse mobile ≥ 85 Performance on the static tier, and Accessibility / Best Practices / SEO at 100. Desktop holds 60 fps in the hero on a mid-range laptop (log `renderer.info` and frame time). No long tasks over 200 ms after load.
 - **Accessibility:** WCAG 2.2 AA; everything works by keyboard; `prefers-reduced-motion` gives the static tier with simple fades; 4.5:1 contrast for text over the 3D (add a scrim where needed).
 - **Responsive:** 360 / 390 / 768 / 1024 / 1440 / 1920. On phones the world is lighter and the menu becomes a full-screen sheet.
-- **Facts and privacy:** run v1's grep checks again (no `Peyton`, `446-7068`, `Saiharshil`) and its link checker under the Pages base path.
+- **Facts and privacy:** run v1's grep checks again (home street name, phone number and full first names; never write them in this repo) and its link checker under the Pages base path.
 
 ## 8. Finish
 
