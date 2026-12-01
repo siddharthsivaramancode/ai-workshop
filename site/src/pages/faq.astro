@@ -6,11 +6,13 @@ import { faqPage as f, faqs, email } from '../content/site';
 import { href } from '../lib/url';
 ---
 <Base path="/faq" accent="knowledge">
-  <Accent kind="chrome" />
-  <header class="wrap page-head">
+  <div class="wrap faq-top">
+    <header class="page-head">
     <h1>{f.h1}</h1>
     <p class="intro">{f.intro} Safety questions are covered on <a href={href('/safety')}>Safety &amp; Ethics</a>.</p>
   </header>
+    <Accent kind="cute" />
+  </div>
   <div class="wrap">
     <div class="faq-page">
       <div class="needs-js">

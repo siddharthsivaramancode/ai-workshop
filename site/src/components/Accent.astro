@@ -1,10 +1,9 @@
 ---
-// One model per page. Each page asks for its own, so the cast is spread out instead of crowded onto Home.
+// One model per page. Each page asks for its own, so the cast is spread out instead of repeated.
 import Bot from './Bot.astro';
-import cute from '../assets/cute-bot.webp?url';
 import { asset } from '../lib/url';
-import { models, email } from '../content/site';
-const { kind, touch = true, say } = Astro.props as { kind: 'bust' | 'nexbot' | 'cute' | 'globe' | 'pair' | 'chrome'; touch?: boolean; say?: string };
+import { models, gmail } from '../content/site';
+const { kind } = Astro.props as { kind: 'bust' | 'nexbot' | 'cute' };
 const m = models[kind];
 ---
 {kind === 'bust' && (
@@ -15,35 +14,15 @@ const m = models[kind];
 {kind === 'nexbot' && (
   <div class="accent accent-bot" role="img" aria-label={m.alt}>
     <Bot smile />
-    <p class="bubble">{m.say}</p>
+    <p class="bubble">{models.nexbot.say}</p>
   </div>
 )}
 {kind === 'cute' && (
-  <div class="accent accent-cute">
-    <img src={cute} alt={m.alt} width="690" height="480" />
-    <p class="bubble">{say ?? m.say}</p>
-    {touch && m.touch && <a class="touch" href={`mailto:${email}`}>{m.touch}</a>}
-  </div>
-)}
-{kind === 'globe' && (
-  <div class="accent accent-globe" role="img" aria-label={m.alt}>
-    <svg viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="82" />
-      <ellipse class="m m1" cx="100" cy="100" rx="82" ry="82" />
-      <ellipse class="m m2" cx="100" cy="100" rx="82" ry="82" />
-      <ellipse class="m m3" cx="100" cy="100" rx="82" ry="82" />
-      <path d="M18 100h164M30 62h140M30 138h140M48 32h104M48 168h104" />
-    </svg>
-  </div>
-)}
-{kind === 'pair' && (
-  <div class="accent accent-pair" role="img" aria-label={m.alt}>
-    <img class="pair-bust" src={asset('accent-bust.webp')} alt="" width="640" height="640" loading="lazy" />
-    <div class="pair-bot"><Bot smile /></div>
-  </div>
-)}
-{kind === 'chrome' && (
-  <div class="accent accent-chrome" role="img" aria-label={m.alt}>
-    <span class="ball"></span><span class="ring"></span><span class="pip"></span>
+  <div class="accent accent-cute" data-spline="cute" data-track="window">
+    <div class="scene-stage" role="img" aria-label={m.alt}>
+      <img class="still" src={asset('stills/cute.webp')} alt="" width="900" height="900" />
+    </div>
+    <p class="bubble">{models.cute.say}</p>
+    <a class="touch" href={gmail} target="_blank" rel="noopener noreferrer">{models.cute.touch}</a>
   </div>
 )}
