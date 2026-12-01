@@ -1,0 +1,181 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/extra.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import news from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import Icon from '../components/Icon.astro';
+import { pages, pageMeta, meta, promises, footer, ui, email, repo, faqs, sessions, safety } from '../content/site';
+import { href, asset } from '../lib/url';
+
+interface Props { path: string; accent?: 'ethics' | 'knowledge' | 'building' }
+const { path, accent = 'ethics' } = Astro.props;
+const info = pageMeta[path] ?? { title: `Not found | ${meta.name}`, description: meta.motto };
+const index = pages.findIndex((p) => p.path === path);
+const prev = index > 0 ? pages[index - 1] : null;
+const next = index >= 0 && index < pages.length - 1 ? pages[index + 1] : null;
+const two = (n: number) => String(n).padStart(2, '0');
+const canonical = new URL(href(path), Astro.site).toString();
+
+const sectionText: Record<string, string> = {
+  position: safety.position.lead, 'age-rules': safety.ages.lead, supervision: `${safety.supervision.lead} ${safety.supervision.status}`,
+  projects: safety.projects.lead, privacy: safety.privacy.lead, honesty: safety.honesty.lead,
+  'if-something-goes-wrong': safety.wrong.lead, 'what-we-are-not': safety.not.points.map((p) => p.join(' ')).join(' '),
+};
+const searchIndex = [
+  ...pages.map((p) => ({ kind: 'Page', title: p.title, text: `${p.blurb} ${p.points.join(' ')}`, url: href(p.path) })),
+  ...safety.sections.map((s) => ({ kind: 'Safety', title: s.title, text: `${s.tab} ${sectionText[s.id]}`, url: href(`/safety#${s.id}`) })),
+  ...sessions.map((s) => ({ kind: `Session ${s.n}`, title: s.name, text: `${s.lesson} ${s.checkpoint} ${s.lab}`, url: href(`/program#session-${s.n}`) })),
+  ...faqs.map((f) => ({ kind: 'Question', title: f.q, text: f.a, url: href(f.href) })),
+];
+const fontCss = `@font-face{font-family:'Inter';src:url(${inter}) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(${news}) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url(${mono}) format('woff2');font-weight:400;font-display:swap}`;
+---
+<!doctype html>
+<html lang="en" data-accent={accent} transition:animate="none">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{info.title}</title>
+  <meta name="description" content={info.description} />
+  <meta name="theme-color" content="#0B0B0E" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={info.title} />
+  <meta property="og:description" content={info.description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+  <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={news} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontCss}></style>
+  <script is:inline data-home={String(path === '/')}>
+    // Runs before paint: marks JS support and decides whether the short intro plays.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('js');
+      try {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!calm && !sessionStorage.getItem('cw-intro') && document.currentScript.dataset.home === 'true') root.classList.add('preload');
+        sessionStorage.setItem('cw-intro', '1');
+      } catch {}
+    })();
+  </script>
+  <ClientRouter />
+</head>
+<body>
+  <a class="skip" href="#main">{ui.skip}</a>
+  {path === '/' && <div class="preloader" aria-hidden="true"><span class="pre-ring"></span><span class="pre-word">{meta.name}</span></div>}
+
+  <header class="top">
+    <a class="brand" href={href('/')}>{meta.name}</a>
+    <nav class="top-nav" aria-label="Pages">
+      <ul>
+        {pages.map((p) => (
+          <li class:list={[{ safety: p.path === '/safety' }]}>
+            <a href={href(p.path)} aria-current={p.path === path ? 'page' : undefined}>
+              {p.path === '/safety' && <Icon name="shield" size={15} />}{p.nav}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      <a class="mobile-safety" href={href('/safety')} aria-current={path === '/safety' ? 'page' : undefined}><Icon name="shield" size={15} />Safety</a>
+      <button type="button" class="tool" data-open="palette" aria-label={`${ui.search} (⌘K or Ctrl+K)`}><Icon name="search" /><kbd aria-hidden="true">⌘K</kbd></button>
+      <button type="button" class="tool" data-sound aria-pressed="false" aria-label={ui.soundOn}><Icon name="sound" /></button>
+      <button type="button" class="tool menu-btn" data-open="menu" aria-label={ui.menu}><Icon name="menu" /></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  {index >= 0 && (
+    <nav class="pager wrap" aria-label="Previous and next page">
+      {prev ? <a class="pager-link" data-prev href={href(prev.path)}><span>{ui.prev}</span><strong>{prev.title}</strong></a> : <span></span>}
+      <p class="pager-index"><span class="mono">{two(index + 1)} / {two(pages.length)}</span> {pages[index].title}</p>
+      {next ? <a class="pager-link next" data-next href={href(next.path)}><span>{ui.next}</span><strong>{next.title}</strong></a> : <span></span>}
+    </nav>
+  )}
+  {index >= 0 && <p class="corner" aria-hidden="true"><span class="mono">{two(index + 1)} / {two(pages.length)}</span> {pages[index].title}</p>}
+
+  <section class="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <h2 id="promise-title">{footer.promiseTitle}</h2>
+      <ul>
+        {promises.map((p) => (
+          <li>
+            <a href={href(p.href)}>
+              <Icon name={p.icon} size={26} />
+              <span>{p.text}{p.note && <small>{p.note}</small>}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <ul class="disclaimers">{footer.disclaimers.map((d) => <li>{d}</li>)}</ul>
+      <p class="foot-links">
+        <a href={href('/safety')}>Safety &amp; Ethics</a>
+        <a href={href('/accessibility')}>{footer.accessibility}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={repo}>{footer.source}</a>
+      </p>
+      <p class="credits">{footer.credits}</p>
+    </div>
+  </footer>
+
+  <dialog class="menu" id="menu" aria-label={ui.menu}>
+    <div class="menu-head"><span class="brand">{meta.name}</span><button type="button" class="tool" data-close aria-label={ui.close}><Icon name="close" /></button></div>
+    <div class="menu-body">
+      <nav aria-label="All pages">
+        <ol>
+          {pages.map((p, i) => (
+            <li class:list={[{ safety: p.path === '/safety' }]}>
+              <a href={href(p.path)} data-preview={i} aria-current={p.path === path ? 'page' : undefined}>
+                <span class="mono">{two(i + 1)}</span>{p.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div class="previews" aria-hidden="true">
+        {pages.map((p, i) => (
+          <div class="preview" data-preview-panel={i} data-active={i === Math.max(index, 0) ? '' : undefined}>
+            <p>{p.blurb}</p>
+            <ul>{p.points.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="menu-foot">
+      <label><input type="checkbox" data-shortcuts checked /> {ui.shortcuts}</label>
+      <p>{ui.shortcutsHelp}</p>
+    </div>
+  </dialog>
+
+  <dialog class="palette" id="palette" aria-label={ui.search}>
+    <div class="palette-head">
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label={ui.searchPlaceholder} placeholder={ui.searchPlaceholder} autocomplete="off" spellcheck="false" />
+      <button type="button" class="tool" data-close aria-label={ui.close}><Icon name="close" /></button>
+    </div>
+    <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+    <p class="palette-empty" hidden>{ui.searchEmpty}</p>
+  </dialog>
+
+  <p class="tip" role="status" data-text={ui.tip}></p>
+  <div class="cursor" aria-hidden="true"></div>
+  <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}></script>
+  <script>
+    import '../scripts/app';
+  </script>
+</body>
+</html>
