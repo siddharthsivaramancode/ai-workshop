@@ -57,15 +57,19 @@ The owner lifted the rule to show the scenes untouched, so each scene is fitted 
 
 | File | What it really is | Where | Edits |
 |---|---|---|---|
-| `data-flow` | A small white creature in rippling rings, with a "Click Me" button and a draggable handle. Clicking opens a data-pipeline view. | **Program**, its own section "How an AI learns from data" | Greyed (the scene has a purple-blue glow after a click). No zoom: the click view needs the default framing. |
-| `earth-globe` | A grey Earth with relief texture (not coloured) | **Library**, beside the spec sheet: "Where it starts" | Backdrop cleared; zoomed out so the whole globe fits a small frame. |
-| `earth-clouds` | **Not an Earth.** An orange AI chip on a circuit board, with an "AI" mark and a logo. | **About**, "Open the box" | Logo hidden, light made white, greyed to chrome, zoomed out a little. |
+| `data-flow` | A small white creature in rippling rings, with a "Click Me" button and a draggable handle. Clicking opens a data-pipeline view. | **Program**, top right beside the heading | Greyed (the scene has a purple-blue glow after a click). No zoom: the click view needs the default framing. |
+| `earth-globe` | A grey Earth with relief texture (not coloured) | **Library**, top right beside the heading | Backdrop cleared; zoomed out so the whole globe fits a small frame. |
+| `earth-clouds` | **Not an Earth.** An orange AI chip on a circuit board, with an "AI" mark and a logo. | **About**, top right beside the heading | Logo hidden, light made white, greyed to chrome, zoomed out a little. |
 | `chrome-objects` | The little silver-ish robot | **FAQ**, large beside the heading, follows the cursor anywhere on the page | "Get in touch" button hidden (it linked to someone else's page); lights white; greyed; backdrop cleared. |
 | Marble bust (three.js) | | **Home** (with the original NEXBOT) and **Safety** (alone, live) | |
 | NEXBOT | | **Home** (original, unchanged) and **Families** (the smiling copy) | |
 | 404 | none | | |
 
 Nothing repeats on a page, and nothing repeats across pages except the bust (Home, Safety) and NEXBOT (Home, Families), each with a different role.
+
+**Layout rule:** every scene sits at the top of its page, so no page has an empty spot beside its heading. On phones it sits above the heading.
+
+**Bios (About):** each leader now has a short list under their name. Siddharth: builds websites and interface tools and shares them on GitHub (wording from the earlier slide 2 commit), designs how the workshop looks and feels, cares about pages that work for everyone. Sai: builds tools and shares them on GitHub; AI geolocation defined in one plain sentence. **Please confirm both**, especially the GitHub lines and Sai's. Neither bio compares the two, claims a paper, or names a school.
 
 **What the owner asked for and how it was met**
 - *One WebGL scene at a time:* each Spline scene loads when its frame scrolls into view and is disposed when it leaves. The hero and Safety bust (three.js) never share a page with a Spline scene.

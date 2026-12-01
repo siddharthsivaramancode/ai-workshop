@@ -356,8 +356,21 @@ export const library = {
 export const about = {
   h1: 'Two students who think teens should question AI, not just use it',
   leaders: [
-    { name: 'Siddharth', role: 'Co-founder. Frontend designer.' },
-    { name: 'Sai', role: 'Co-founder. Tool builder, conducting research in AI geolocation.' },
+    {
+      name: 'Siddharth', role: 'Co-founder. Frontend designer.',
+      detail: [
+        'Builds websites and interface tools, and shares them on GitHub.',
+        'Designs how the workshop looks and feels, from the slides to this website.',
+        'Cares most about pages that work for everyone: on a phone, with a keyboard, and for readers with low vision.',
+      ],
+    },
+    {
+      name: 'Sai', role: 'Co-founder. Tool builder, conducting research in AI geolocation.',
+      detail: [
+        'Builds tools, and shares them on GitHub.',
+        'AI geolocation asks how AI can work out where a photo was taken, so Sai knows first-hand how much a picture can give away.',
+      ],
+    },
   ],
   whyTitle: 'Why we started this',
   why: [
