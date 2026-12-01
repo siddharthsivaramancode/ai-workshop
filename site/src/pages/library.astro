@@ -9,7 +9,8 @@ import { href, asset } from '../lib/url';
 const hasProposal = existsSync(join(process.cwd(), 'public', 'proposal.pdf'));
 ---
 <Base path="/library" accent="building">
-  <header class="wrap page-head">
+  <div class="accent accent-frame"><SceneFrame scene="earth-globe" /></div>
+  <header class="wrap page-head tall">
     <h1>{l.h1}</h1>
     <p class="intro">{l.intro}</p>
     <div class="actions no-print">
@@ -21,10 +22,7 @@ const hasProposal = existsSync(join(process.cwd(), 'public', 'proposal.pdf'));
   </header>
   <section class="wrap block">
     <h2>{l.specTitle}</h2>
-    <div class="spec-scene">
-      <dl class="spec">{l.spec.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-      <SceneFrame scene="earth-globe" />
-    </div>
+    <dl class="spec">{l.spec.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
   </section>
   <section class="wrap block columns">
     <div id="need">

@@ -1,20 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import SceneFrame from '../components/SceneFrame.astro';
-import { about as a, repo, email, scenes } from '../content/site';
+import { about as a, repo, email } from '../content/site';
 import { href } from '../lib/url';
 ---
 <Base path="/about">
-  <header class="wrap page-head">
+  <div class="accent accent-frame"><SceneFrame scene="earth-clouds" /></div>
+  <header class="wrap page-head tall">
     <h1>{a.h1}</h1>
   </header>
   <div class="wrap">
-    <ul class="leaders">{a.leaders.map((x) => <li><strong>{x.name}</strong><span>{x.role}</span></li>)}</ul>
+    <ul class="leaders">{a.leaders.map((x) => <li><strong>{x.name}</strong><span>{x.role}</span><ul class="bio">{x.detail.map((d) => <li>{d}</li>)}</ul></li>)}</ul>
   </div>
-  <section class="wrap scene-section">
-    <h2>{scenes['earth-clouds'].title}</h2>
-    <SceneFrame scene="earth-clouds" />
-  </section>
   <section class="wrap split">
     <h2>{a.whyTitle}</h2>
     <div>{a.why.map((p) => <p class="lead">{p}</p>)}</div>
