@@ -333,7 +333,7 @@ export const library = {
 export const about = {
   h1: 'Two students who think teens should question AI, not just use it',
   leaders: [
-    { name: 'Siddharth', role: 'Co-founder. Frontend designer, conducting research in AI ethics.' },
+    { name: 'Siddharth', role: 'Co-founder. Frontend designer.' },
     { name: 'Sai', role: 'Co-founder. Tool builder, conducting research in AI geolocation.' },
   ],
   whyTitle: 'Why we started this',
