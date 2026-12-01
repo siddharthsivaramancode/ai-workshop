@@ -1,6 +1,9 @@
 // All site behaviour. Listeners on document/window attach once; per-page setup runs on astro:page-load.
 // Nothing here sends or collects anything.
 import Lenis from 'lenis';
+import { navigate } from 'astro:transitions/client';
+import { runIntro } from './intro';
+import { dissolve, cover } from './transition';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -20,8 +23,8 @@ function openDialog(id: string) {
   d.showModal();
   lenis?.stop();
   d.addEventListener('close', () => lenis?.start(), { once: true });
-  if (id === 'palette') {
-    const input = $<HTMLInputElement>('input', d)!;
+  if (id === 'menu') {
+    const input = $<HTMLInputElement>('.palette input', d)!;
     input.value = '';
     search('');
     input.focus();
@@ -43,7 +46,9 @@ function search(q: string) {
       found.push({ e, score: words.filter((w) => title.includes(w)).length * 2 + (e.kind === 'Safety' ? 2 : e.kind === 'Page' ? 1 : 0) });
     }
   }
-  results = found.sort((a, b) => b.score - a.score).slice(0, words.length ? 12 : 7).map((x) => x.e);
+  results = words.length ? found.sort((a, b) => b.score - a.score).slice(0, 12).map((x) => x.e) : [];
+  // With nothing typed the menu shows its seven big words; typing swaps in results.
+  $('#menu')!.toggleAttribute('data-searching', words.length > 0);
   $('#palette-list')!.replaceChildren(...results.map((r, i) => {
     const li = document.createElement('li');
     li.id = `r${i}`;
@@ -59,7 +64,7 @@ function search(q: string) {
     li.append(a);
     return li;
   }));
-  $('.palette-empty')!.hidden = results.length > 0;
+  $('.palette-empty')!.hidden = !words.length || results.length > 0;
   select(0);
 }
 function select(i: number) {
@@ -195,6 +200,16 @@ document.addEventListener('click', (e) => {
   const link = t.closest('a');
   if (!link) return;
   link.closest('dialog')?.close();
+  const m = e as MouseEvent;
+  const world = $('[data-world].live') as (HTMLElement & { push?: () => Promise<string> }) | null;
+  if (world?.push && !calm.matches && innerWidth >= 760 && !m.metaKey && !m.ctrlKey && !m.shiftKey && m.button === 0
+    && /\/safety\/$/.test(link.pathname) && scrollY < innerHeight * 0.5) {
+    e.preventDefault();
+    const to = link.pathname + link.hash;
+    document.documentElement.classList.add('leaving');
+    world.push().then((shot) => { cover(shot); navigate(to); });
+    return;
+  }
   const tab = link.closest<HTMLElement>('[data-tab]');
   if (tab) {
     e.preventDefault(); // tells the page router to leave this click alone
@@ -231,8 +246,8 @@ document.addEventListener('focusin', (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    const d = document.getElementById('palette') as HTMLDialogElement;
-    return d.open ? d.close() : openDialog('palette');
+    const d = document.getElementById('menu') as HTMLDialogElement;
+    return d.open ? d.close() : openDialog('menu');
   }
   const t = e.target as HTMLElement;
   if (t.closest?.('.palette')) {
@@ -296,7 +311,9 @@ document.documentElement.addEventListener('pointerleave', () => $('.cursor')?.cl
 
 /* ---------- per page ---------- */
 document.addEventListener('astro:before-swap', (e) => {
-  (e as Event & { newDocument: Document }).newDocument.documentElement.classList.add('js');
+  const next = (e as Event & { newDocument: Document }).newDocument.documentElement;
+  next.classList.add('js');
+  if (document.documentElement.classList.contains('leaving')) next.classList.add('no-wipe');
   lenis?.destroy();
   lenis = null;
 });
@@ -310,7 +327,8 @@ document.addEventListener('astro:page-load', () => {
   const keys = $<HTMLInputElement>('[data-shortcuts]');
   if (keys) keys.checked = store.get('cw-keys') !== 'off';
 
-  $('.preloader')?.addEventListener('pointerdown', () => document.documentElement.classList.remove('preload'));
+  runIntro();
+  dissolve();
 
   const world = $('[data-world]');
   if (world) import('./world').then((m) => m.mount(world));
