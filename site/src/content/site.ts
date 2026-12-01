@@ -7,6 +7,14 @@ export const checked = 'November 30, 2026';
 export const checkedISO = '2026-11-30';
 export const email = 'ultimateblooko@gmail.com';
 export const repo = 'https://github.com/siddharthsivaramancode/ai-workshop';
+// Opens Gmail's compose window in a new tab, addressed to us. (A plain mailto link does nothing without a mail app.)
+export const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=ultimateblooko%40gmail.com&su=Question%20about%20Coworkshop';
+export const reach = {
+  title: 'Reach out',
+  line: 'Questions about the workshop? Write to us. No question is too small.',
+  button: 'Write to us in Gmail',
+  note: 'Opens Gmail in a new tab. No Gmail? Copy our address:',
+};
 
 export const meta = {
   name: 'Coworkshop',
@@ -411,7 +419,7 @@ export const footer = {
     'This site uses no cookies, analytics, or trackers, and collects no information.',
   ],
   promiseTitle: 'Our safety promise',
-  credits: 'Marble bust: “marble_bust_01” from Poly Haven (CC0). Robot figure: a scene from the Spline Community, shown here as a still with its logo removed and lighting adjusted. Built with Astro, three.js and Lenis (MIT). Type: Mohave, Instrument Serif, Inter and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
+  credits: 'Marble bust: “marble_bust_01” from Poly Haven (CC0). 3D scenes (the robot figure, the little robot, the data pipeline, the AI chip and the Earth): from the Spline Community, shown here recoloured and cropped. The files do not name their creators. They play with Spline’s runtime and four open-licensed fonts (Roboto, Inter, Rubik, Manrope), all served from this site. Built with Astro, three.js and Lenis (MIT). Type: Bebas Neue, Instrument Serif, Inter and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
   accessibility: 'Accessibility statement',
   contact: 'Contact',
   source: 'Source on GitHub',
@@ -449,9 +457,28 @@ export const ui = {
 // One model per page: who is on which page, and what they say.
 export const models = {
   bust: { alt: 'A marble bust, turned toward the cursor, standing for human judgment.' },
-  nexbot: { alt: 'NEXBOT, a friendly dark robot with LED eyes and a dotted smile.', say: 'Hi! I’m fast. You’re the one who checks my work.' },
-  cute: { alt: 'A small silver robot with two round eyes, standing on a cube in a pool of light.', say: 'Questions about the workshop? Ask us. No question is too small.', touch: 'Get in touch' },
-  globe: { alt: 'A wireframe globe slowly turning.' },
-  pair: { alt: 'The marble bust and the smiling robot side by side: a person who questions and a machine that answers.' },
-  chrome: { alt: 'A chrome ball and ring, floating.' },
+  nexbot: { alt: 'NEXBOT, a friendly dark robot with LED eyes and a dotted smile.', say: 'Hello, families! I help teens build. A human always checks my work.' },
+  cute: { alt: 'A small robot with two round eyes that follows your cursor.', say: 'Still stuck? Ask us. No question is too small.', touch: 'Email us in Gmail' },
 };
+
+// The Spline scenes the owner supplied, each on its own page.
+export const scenes = {
+  'data-flow': {
+    title: 'How an AI learns from data',
+    alt: 'An interactive scene: a small white creature in rippling rings, with a button and a draggable handle.',
+    caption: 'Drag it. Click it. Data goes in and patterns come out. In Session 1, teens see how a model learns from examples, and why that can go wrong.',
+    hint: 'Interactive and optional: drag or click inside the frame.',
+  },
+  'earth-globe': {
+    title: 'Where it starts',
+    alt: 'A grey globe of the Earth, slowly turning.',
+    caption: 'We start at Burch Library in Collierville. Other libraries may come later, if this goes well.',
+    hint: '',
+  },
+  'earth-clouds': {
+    title: 'Open the box',
+    alt: 'A glowing grey AI chip on a circuit board.',
+    caption: 'AI is hardware, data and human choices. We open it up and question each part.',
+    hint: '',
+  },
+} as const;

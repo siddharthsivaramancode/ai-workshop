@@ -51,24 +51,37 @@ I used a hybrid, not either option in the brief:
 - **To make the figure live** (turning its head and eyes), export the figure's objects from Spline as GLB. That would let the three.js scene host it. This needs your decision and your Spline account.
 - Capture tools (`tools/`): render the figure, grade it, and render the scene stills. Chrome is driven directly; no server is started.
 
-### One model per page (second round)
+### One model per page (third round: the owner's three new scenes)
 
-| Page | Model | Why |
-|---|---|---|
-| Home | Marble bust (live 3D) and the **original** NEXBOT, side by side | The opening image of the whole idea: the human who questions and the machine that answers. |
-| Program | NEXBOT again, now **smiling** (LED-dot smile) with a friendly line: "Hi! I'm fast. You're the one who checks my work." | The page about building with AI: the machine is a helper, and the teen checks it. |
-| Safety & Ethics | The bust, live, turning toward the cursor | Human judgment, philosophy, ethics. |
-| Families | The little silver bot with a "Get in touch" button | Parents with questions: a small, reassuring character next to the contact action. |
-| 404 | The little bot again ("This page isn't here. I looked everywhere.") | Mascots suit empty and error moments. |
-| Library | A slowly turning wireframe globe (SVG, our own) | A spec sheet for staff; calm and printable. |
-| About | The bust and the smiling NEXBOT together, small | The thinker and the machine, introduced. |
-| FAQ | A chrome ball and ring (CSS) | A light, curious object that does not compete with the answers. |
+The owner lifted the rule to show the scenes untouched, so each scene is fitted to the site: recoloured, resized, cleared of backdrops and unknown logos. **The new files are not what their names and descriptions say**, so each is used for what it really is:
 
-**Where the references pointed** (web search, not research): mascots are most useful in welcome, empty-state and error moments, and near a contact action where a small, calm pose reassures; large illustrations should not push a form or an answer list down. That is why the little bot is small and sits beside the contact button, and why the FAQ gets a quiet object instead of a character. Sources: a developer guide on placing mascots beyond onboarding (dev.to), Smashing Magazine's article on mascots in web design, and Awwwards' contact-page galleries.
+| File | What it really is | Where | Edits |
+|---|---|---|---|
+| `data-flow` | A small white creature in rippling rings, with a "Click Me" button and a draggable handle. Clicking opens a data-pipeline view. | **Program**, its own section "How an AI learns from data" | Greyed (the scene has a purple-blue glow after a click). No zoom: the click view needs the default framing. |
+| `earth-globe` | A grey Earth with relief texture (not coloured) | **Library**, beside the spec sheet: "Where it starts" | Backdrop cleared; zoomed out so the whole globe fits a small frame. |
+| `earth-clouds` | **Not an Earth.** An orange AI chip on a circuit board, with an "AI" mark and a logo. | **About**, "Open the box" | Logo hidden, light made white, greyed to chrome, zoomed out a little. |
+| `chrome-objects` | The little silver-ish robot | **FAQ**, large beside the heading, follows the cursor anywhere on the page | "Get in touch" button hidden (it linked to someone else's page); lights white; greyed; backdrop cleared. |
+| Marble bust (three.js) | | **Home** (with the original NEXBOT) and **Safety** (alone, live) | |
+| NEXBOT | | **Home** (original, unchanged) and **Families** (the smiling copy) | |
+| 404 | none | | |
 
-**Switching pages** is now more visible: labelled, larger Previous and Next arrows bottom-right (with the page name), numbered page links 01 to 07 bottom-left on wide screens (current page filled), and a visible Sound button. Arrow keys still work.
+Nothing repeats on a page, and nothing repeats across pages except the bust (Home, Safety) and NEXBOT (Home, Families), each with a different role.
 
-**Sound** is friendlier: a soft C major pad with gentle bell notes from a pentatonic scale, kept quiet. It is still off until the visitor turns it on.
+**What the owner asked for and how it was met**
+- *One WebGL scene at a time:* each Spline scene loads when its frame scrolls into view and is disposed when it leaves. The hero and Safety bust (three.js) never share a page with a Spline scene.
+- *Pause:* scenes stop while the tab is hidden.
+- *Fallbacks:* each frame shows a still rendered from the live, edited scene (`public/stills/`). Reduced motion, data saver, low-memory devices and no-WebGL devices keep the still.
+- *No words over a scene:* all captions are HTML around the frame.
+- *Contact:* the old "Get in touch" button did nothing without a mail app. Every page now ends with a **Reach out** block with a Gmail compose link (opens in a new tab), plus the plain address to copy. The FAQ bot has the same Gmail button.
+
+**Third-party requests: still none.** Three of the five scenes name Google font files inside themselves (Roboto, Inter x3, Rubik, Manrope). The page answers those addresses from copies of the same files in `public/fonts/spline/`. Spline's runtime is copied from `node_modules` into `public/rt/` at build time (`scripts/sync-runtime.mjs`; not committed), so its code, wasm helpers and the Draco decoder also come from this site. A browser test with every off-site request blocked showed zero blocked requests.
+
+**Open questions for the owner**
+- **Runtime licence:** `@splinetool/runtime` states no licence in its package, and its repository pages could not be reached. Using and bundling it is what the package is for, but redistribution terms are unconfirmed.
+- **Scene credits:** none of the five Spline files names its creator. The footer says "from the Spline Community" and claims no licence. Please send the Community links.
+- **Font licences:** Inter, Rubik and Manrope are SIL OFL; Roboto is Apache 2.0. All are served unmodified.
+- **Served scene file:** `public/3d/chrome-objects.splinecode` contains another designer's profile address as data (not shown, not linked: the button is hidden). If you would rather it not be downloadable, the scene can be replaced by a re-export without that button.
+- **The orange chip** had a clover-like logo; it is hidden because its owner is unknown. Tell me if it is yours and you want it back.
 
 ### Decisions at this checkpoint
 

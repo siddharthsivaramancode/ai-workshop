@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { navigate } from 'astro:transitions/client';
 import { runIntro } from './intro';
 import { dissolve, cover } from './transition';
+import { mountScenes, unmountScenes } from './spline';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -340,6 +341,7 @@ document.addEventListener('astro:before-swap', (e) => {
   if (document.documentElement.classList.contains('leaving')) next.classList.add('no-wipe');
   lenis?.destroy();
   lenis = null;
+  unmountScenes();
 });
 
 document.addEventListener('astro:page-load', () => {
@@ -353,6 +355,7 @@ document.addEventListener('astro:page-load', () => {
 
   runIntro();
   dissolve();
+  mountScenes();
 
   const world = $('[data-world]');
   if (world) import('./world').then((m) => m.mount(world));

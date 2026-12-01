@@ -9,7 +9,7 @@ import display from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.wo
 import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import Icon from '../components/Icon.astro';
-import { pages, pageMeta, meta, promises, footer, ui, email, repo, faqs, sessions, safety } from '../content/site';
+import { pages, pageMeta, meta, promises, footer, ui, email, repo, faqs, sessions, safety, gmail, reach } from '../content/site';
 import { href, asset } from '../lib/url';
 
 interface Props { path: string; accent?: 'ethics' | 'knowledge' | 'building' }
@@ -38,7 +38,7 @@ const fontCss = [face('Inter', inter, '100 900'), face('Bebas Neue', display, '4
   face('Instrument Serif', serif, '400', 'italic'), face('Plex Mono', mono, '400')].join('');
 ---
 <!doctype html>
-<html lang="en" data-accent={accent} data-page={path === '/' ? 'home' : path.slice(1)} transition:animate="none">
+<html lang="en" data-base={asset('')} data-accent={accent} data-page={path === '/' ? 'home' : path.slice(1)} transition:animate="none">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -99,6 +99,12 @@ const fontCss = [face('Inter', inter, '100 900'), face('Bebas Neue', display, '4
 
   <footer class="foot">
     <div class="wrap">
+      <div class="reach" id="reach">
+        <h2>{reach.title}</h2>
+        <p>{reach.line}</p>
+        <a class="reach-button" href={gmail} target="_blank" rel="noopener noreferrer">{reach.button}</a>
+        <p class="reach-note">{reach.note} <a href={`mailto:${email}`}>{email}</a></p>
+      </div>
       <ul class="disclaimers">{footer.disclaimers.map((d) => <li>{d}</li>)}</ul>
       <p class="foot-links">
         <a href={href('/safety')}>Safety &amp; Ethics</a>

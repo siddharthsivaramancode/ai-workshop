@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Accent from '../components/Accent.astro';
-import { program as p, sessions, rhythm, habits, shipped, outcomes } from '../content/site';
+import SceneFrame from '../components/SceneFrame.astro';
+import { program as p, sessions, rhythm, habits, shipped, outcomes, scenes } from '../content/site';
 import { href } from '../lib/url';
 ---
 <Base path="/program" accent="knowledge">
-  <Accent kind="nexbot" />
   <header class="wrap page-head">
     <h1>{p.h1}</h1>
     <p class="intro">{p.intro}</p>
@@ -39,6 +38,11 @@ import { href } from '../lib/url';
   <section class="wrap block columns" id="shipped">
     <div><h2>{p.shippedTitle}</h2><ul class="plain">{shipped.map((x) => <li>{x}</li>)}</ul></div>
     <div><h2>{p.leaveTitle}</h2><ul class="plain">{outcomes.map((x) => <li>{x}</li>)}</ul></div>
+  </section>
+
+  <section class="wrap scene-section" id="learns">
+    <h2>{scenes['data-flow'].title}</h2>
+    <SceneFrame scene="data-flow" />
   </section>
 
   <section class="wrap block">
