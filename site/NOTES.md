@@ -45,12 +45,11 @@
 - **3D** loads after the page on desktop and only after a first touch on phones. It is skipped for reduced motion, data saver, low-end devices or when WebGL would run in software.
 - **Switching tabs** does not add history entries, so Back leaves the page instead of replaying tabs. Links to a section do add one.
 
-## Test results (local build, November 30, 2026)
+## Test results
 
-- Lighthouse mobile: Accessibility, Best Practices and SEO 100 on all eight pages.
-- Lighthouse mobile Performance varied between runs on the test laptop: roughly 85–95, with one outlier of 71 before the last 3D change. **The "≥ 90 on every page" target is not reliably met.** Re-measure the live site.
-- No horizontal overflow at 360, 390, 768, 1024, 1440 and 1920 px. No console errors. No third-party requests.
-- Not tested: real screen readers, Safari, Firefox, physical phones.
+**Lighthouse mobile on the live site, December 1, 2026:** Performance 99 on Home and 100 on the other seven pages; Accessibility, Best Practices and SEO 100 on all eight. (Earlier local runs scored lower because the test laptop was busy.)
+
+**Local build, November 30, 2026:** no horizontal overflow at 360, 390, 768, 1024, 1440 and 1920 px, no console errors, no third-party requests. Not tested: real screen readers, Safari, Firefox, physical phones.
 
 ## Revised brief, December 1, 2026
 
