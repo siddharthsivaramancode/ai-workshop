@@ -59,3 +59,22 @@
 - **Added:** the "Think twice" list from the Session 2 privacy sort, the full third outcome from `curriculum/README.md`, and the corner page index on screens 1100px and wider. The workflow is now `.github/workflows/pages.yml`.
 - **Suggestion, not on the site:** the research report recommends that an adult check every teen site before it is shared. No session plan includes this yet. Consider adding it, then say so on the Safety page.
 - **Privacy:** keep the home street name, phone number and leaders' full first names out of every file in this public repo, including search patterns and prompts.
+
+## Brief audit, December 1, 2026
+
+Closed in this pass: background section with sources on About; Families split into tabs; hero overlap at 768px; leader-demo wording for Lovable and Replit; full read of the report and research notes.
+
+Still not done as written in the brief:
+
+| Brief asks | What the site does |
+|---|---|
+| React islands | Plain TypeScript |
+| GSAP and/or Motion | CSS animations |
+| Split-text rise-ins | Headline lines rise on Home only |
+| 12-column grid | Per-section column ratios, not a shared 12-column grid |
+| Secondary text `#86868B` | `#929299` |
+| `motion` and `web-artifacts-builder` skills | Not used (`motion` was not available) |
+| Proposal PDF | "Coming soon" until `public/proposal.pdf` is added |
+| Screen readers, Safari, Firefox, real phones | Not tested |
+
+Research on the About page was checked against the three papers. None studied a program like this one, and the page says the studies are limited.

@@ -187,8 +187,8 @@ export const ageRows: AgeRow[] = [
   { tool: 'GitHub and GitHub Pages', use: 'Storing code and publishing each teen’s website.', rule: '13+.', sources: [{ label: 'GitHub Terms of Service', href: 'https://docs.github.com/en/site-policy/github-terms/github-terms-of-service' }] },
   { tool: 'OpenAI Codex', use: 'Optional stretch for advanced teens: it can edit a project on its own.', rule: 'Used with a ChatGPT account, so the same rule: 13+ with permission under 18.', sources: [{ label: 'OpenAI Terms of Use', href: 'https://openai.com/policies/terms-of-use/' }] },
   { tool: 'Claude and Claude Code', use: 'Teens do not use these. Only the adult sponsor demonstrates them on the projector.', rule: '18+. Teens never log in.', sources: [{ label: 'Anthropic Consumer Terms', href: 'https://www.anthropic.com/legal/consumer-terms' }, { label: 'Age assurance on Claude', href: 'https://support.claude.com/en/articles/15171100-age-assurance-on-claude' }] },
-  { tool: 'Lovable', use: 'Not a workshop tool. Demonstration only, if shown at all.', rule: 'Terms say 18+ or the age of majority, and mention parent permission for anyone under 18. Teens do not sign up.', sources: [{ label: 'Lovable Terms', href: 'https://lovable.dev/terms' }] },
-  { tool: 'Replit', use: 'Not a workshop tool. Demonstration only, if shown at all.', rule: '13+, with parent or guardian permission under 18. Teens do not sign up for the workshop.', sources: [{ label: 'Replit Terms of Service', href: 'https://replit.com/terms-of-service' }] },
+  { tool: 'Lovable', use: 'Not a workshop tool. Demonstrated by leaders only, if at all, and only by someone who meets the tool’s age rule.', rule: 'Terms say 18+ or the age of majority, and mention parent permission for anyone under 18. Teens do not sign up.', sources: [{ label: 'Lovable Terms', href: 'https://lovable.dev/terms' }] },
+  { tool: 'Replit', use: 'Not a workshop tool. Demonstrated by leaders only, if at all, and only by someone who meets the tool’s age rule.', rule: '13+, with parent or guardian permission under 18. Teens do not sign up for the workshop.', sources: [{ label: 'Replit Terms of Service', href: 'https://replit.com/terms-of-service' }] },
 ];
 
 export const safety = {
@@ -276,6 +276,13 @@ export const safety = {
 export const families = {
   h1: 'If your teen wants to join',
   intro: 'Free, for ages 13–18, beginners welcome. Registration is not open: the program is still proposed.',
+  tabsLabel: 'Family topics',
+  tabs: [
+    { id: 'expect', label: 'What to expect' },
+    { id: 'forms', label: 'Forms and devices' },
+    { id: 'accounts', label: 'Accounts' },
+    { id: 'family-faq', label: 'Questions' },
+  ],
   expectTitle: 'What to expect',
   expect: [
     ['Six Tuesdays', `${meta.dates}, ${meta.time}. Proposed, pending library approval.`],
@@ -344,6 +351,15 @@ export const about = {
     'We want students to use AI better, starting with teens here in Collierville at the Burch Library.',
     'Success for the first run means two things: every teen ships something real they can show people, and every teen understands AI critically, including how it works, where it fails, and when not to trust it.',
   ],
+  backgroundTitle: 'The background',
+  backgroundLead: 'AI can help beginners write code. The risk is shipping code they do not understand, so our habits are built around that risk.',
+  background: [
+    { title: 'AI help can raise what beginners finish', text: 'In an experiment with 69 learners aged 10–17, those with an AI code generator completed more Python tasks and scored higher, and did no worse at changing code by hand during the study.', source: 'Kazemitabaar and others, 2023', href: 'https://arxiv.org/abs/2302.07427' },
+    { title: 'Not everyone benefits the same way', text: 'A small study of 21 university beginners saw some students move ahead with AI while others kept struggling, sometimes with new kinds of confusion.', source: 'Prather and others, 2024', href: 'https://arxiv.org/html/2405.17739v1' },
+    { title: 'A short lesson can change behavior', text: 'In a French study of 116 students in grades 8–9, those who first took a two-hour AI literacy workshop did modestly better on science problems two days later and followed up more when an AI answer fell short. Only short-term effects were measured.', source: 'Clerc and others, 2026', href: 'https://arxiv.org/html/2604.01955' },
+  ],
+  backgroundLimits: 'These are limited studies. None tested a teen-led library program, and we do not claim they prove ours will work.',
+  backgroundLink: 'See the habits this led to',
   believeTitle: 'What we believe about AI',
   beliefs: [
     ['It can be wrong while sounding sure', 'So checking is part of the work, not an extra.'],
