@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import Icon from '../components/Icon.astro';
+import { meta, hero, pillars, outcomes, nextSteps, ui } from '../content/site';
+import { href } from '../lib/url';
+---
+<Base path="/">
+  <div class="hero">
+    <div class="world" data-world><Poster /></div>
+    <div class="wrap hero-text">
+      <p class="hero-name">{meta.name}</p>
+      <h1>{hero.lines.map((l, i) => <span class="line"><span style={`--i:${i}`}>{l} </span></span>)}</h1>
+      <p class="hero-sub">{hero.sub}</p>
+      <p class="status">{meta.status}</p>
+    </div>
+    <div class="wrap"><ul class="facts">{hero.facts.map((f) => <li>{f}</li>)}</ul></div>
+  </div>
+
+  <section class="wrap doors" aria-labelledby="doors-title">
+    <h2 id="doors-title">Three pillars, in this order</h2>
+    <ol>
+      {pillars.map((p) => (
+        <li data-pillar={p.key}>
+          <button type="button" class="door" data-open={`door-${p.key}`} aria-haspopup="dialog">
+            <span class="door-order">{p.order}</span>
+            <span class="door-name">{p.name}</span>
+            <span class="door-line">{p.line}</span>
+            <span class="door-open">Open</span>
+          </button>
+          <a class="nojs" href={href(p.link.href)}>{p.link.label}</a>
+          <dialog class="sheet" id={`door-${p.key}`} aria-labelledby={`door-${p.key}-t`}>
+            <button type="button" class="tool" data-close aria-label={ui.close}><Icon name="close" /></button>
+            <h3 id={`door-${p.key}-t`}>{p.name}</h3>
+            <p class="lead">{p.line}</p>
+            <ul>{p.detail.map((d) => <li>{d}</li>)}</ul>
+            <a class="button" href={href(p.link.href)}>{p.link.label}</a>
+          </dialog>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap split" aria-labelledby="out-title">
+    <h2 id="out-title">By the end, every teen has</h2>
+    <ul class="outcomes">{outcomes.map((o) => <li>{o}</li>)}</ul>
+  </section>
+
+  <nav class="wrap next-steps" aria-label="Next steps">
+    {nextSteps.map((s) => <a href={href(s.href)}>{s.label}</a>)}
+  </nav>
+</Base>

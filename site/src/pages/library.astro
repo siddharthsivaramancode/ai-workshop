@@ -1,0 +1,38 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import { library as l, email } from '../content/site';
+import { href, asset } from '../lib/url';
+// The button switches on by itself once public/proposal.pdf exists.
+const hasProposal = existsSync(join(process.cwd(), 'public', 'proposal.pdf'));
+---
+<Base path="/library" accent="building">
+  <header class="wrap page-head">
+    <h1>{l.h1}</h1>
+    <p class="intro">{l.intro}</p>
+    <div class="actions no-print">
+      {hasProposal
+        ? <a class="button" href={asset('proposal.pdf')} download>{l.proposal.ready}</a>
+        : <button class="button" type="button" disabled>{l.proposal.soon}</button>}
+      <button class="button needs-js" type="button" data-print>{l.print}</button>
+    </div>
+  </header>
+  <section class="wrap block">
+    <h2>{l.specTitle}</h2>
+    <dl class="spec">{l.spec.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+  <section class="wrap block columns">
+    <div id="need">
+      <h2>{l.needTitle}</h2>
+      <ul class="plain">{l.need.map((n) => <li>{n}</li>)}</ul>
+    </div>
+    <div id="request">
+      <h2>{l.askTitle}</h2>
+      <p class="lead">{l.ask}</p>
+      <p><a href={href('/safety')}>Read our safety and ethics approach</a></p>
+      <h2 class="contact-title">{l.contactTitle}</h2>
+      <p class="print-url">{l.contact} <a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+  </section>
+</Base>
