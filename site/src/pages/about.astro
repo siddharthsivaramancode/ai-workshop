@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { about as a, repo, email } from '../content/site';
+import { href } from '../lib/url';
+---
+<Base path="/about">
+  <header class="wrap page-head">
+    <h1>{a.h1}</h1>
+  </header>
+  <div class="wrap">
+    <ul class="leaders">{a.leaders.map((x) => <li><strong>{x.name}</strong><span>{x.role}</span></li>)}</ul>
+  </div>
+  <section class="wrap split">
+    <h2>{a.whyTitle}</h2>
+    <div>{a.why.map((p) => <p class="lead">{p}</p>)}</div>
+  </section>
+  <section class="wrap block">
+    <h2>{a.believeTitle}</h2>
+    <dl class="rows">{a.beliefs.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <p>{a.open} <a href={repo}>{a.openLink}</a>.</p>
+    <p><a href={href('/safety')}>Read our safety and ethics approach</a> or email <a href={`mailto:${email}`}>{email}</a>.</p>
+  </section>
+</Base>

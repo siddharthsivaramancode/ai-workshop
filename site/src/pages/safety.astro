@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { safety as s, checkpoints, ageRows, checked, checkedISO, email, habits } from '../content/site';
+import { href } from '../lib/url';
+const title = (id: string) => s.sections.find((x) => x.id === id)!.title;
+---
+<Base path="/safety">
+  <header class="wrap page-head">
+    <h1>{s.h1}</h1>
+    <p class="intro">{s.intro}</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs side" data-tabs>
+      <nav class="tablist" aria-label={s.tabsLabel}>
+        {s.sections.map((x) => <a href={`#${x.id}`} data-tab={x.id} id={`tab-${x.id}`}>{x.tab}</a>)}
+      </nav>
+      <div class="panels">
+        <section class="panel" id="position" data-panel>
+          <h2>{title('position')}</h2>
+          <p class="lead">{s.position.lead}</p>
+          <p>{s.position.text}</p>
+          <h3>{s.position.rowTitle}</h3>
+          <ol class="checkpoints">
+            {checkpoints.map((c) => (
+              <li><a href={href(`/program#session-${c.n}`)}><span class="mono">Week {c.n}</span><strong>{c.title}</strong><span class="what">{c.what}</span></a></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="panel" id="age-rules" data-panel>
+          <h2>{title('age-rules')}</h2>
+          <p class="lead">{s.ages.lead}</p>
+          <table class="ages">
+            <thead><tr>{s.ages.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {ageRows.map((r) => (
+                <tr>
+                  <th scope="row">{r.tool}</th>
+                  <td data-label={s.ages.head[1]}>{r.use}</td>
+                  <td data-label={s.ages.head[2]} class="rule">{r.rule}</td>
+                  <td data-label={s.ages.head[3]}>{r.sources.map((l) => <a href={l.href} rel="noreferrer">{l.label}</a>)}</td>
+                  <td data-label={s.ages.head[4]}><time datetime={checkedISO}>{checked}</time></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="note">{s.ages.note}</p>
+        </section>
+
+        <section class="panel" id="supervision" data-panel>
+          <h2>{title('supervision')}</h2>
+          <p class="lead">{s.supervision.lead}</p>
+          <p class="flag">{s.supervision.status}</p>
+          <dl class="rows">{s.supervision.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </section>
+
+        <section class="panel" id="projects" data-panel>
+          <h2>{title('projects')}</h2>
+          <p class="lead">{s.projects.lead}</p>
+          <div class="columns">
+            <div>
+              <h3>{s.projects.menuTitle}</h3><ul class="plain">{s.projects.menu.map((m) => <li>{m}</li>)}</ul>
+              <h3>{s.projects.stretchTitle}</h3><ul class="plain">{s.projects.stretch.map((m) => <li>{m}</li>)}</ul>
+            </div>
+            <div><h3>{s.projects.notTitle}</h3><ul class="plain no">{s.projects.not.map((m) => <li>{m}</li>)}</ul></div>
+          </div>
+        </section>
+
+        <section class="panel" id="privacy" data-panel>
+          <h2>{title('privacy')}</h2>
+          <p class="lead">{s.privacy.lead}</p>
+          <dl class="rows">{s.privacy.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <h3>{s.privacy.neverTitle}</h3>
+          <ul class="plain no two">{s.privacy.never.map((m) => <li>{m}</li>)}</ul>
+        </section>
+
+        <section class="panel" id="honesty" data-panel>
+          <h2>{title('honesty')}</h2>
+          <p class="lead">{s.honesty.lead}</p>
+          <ol class="rows numbered">{habits.map((h) => <li><strong>{h.name}</strong><span>{h.text}</span></li>)}</ol>
+          <h3>{s.honesty.creditsTitle}</h3>
+          <p>{s.honesty.credits}</p>
+        </section>
+
+        <section class="panel" id="if-something-goes-wrong" data-panel>
+          <h2>{title('if-something-goes-wrong')}</h2>
+          <p class="lead">{s.wrong.lead}</p>
+          <ol class="rows numbered">{s.wrong.steps.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ol>
+          <p>{s.wrong.contact} <a href={`mailto:${email}`}>{email}</a>.</p>
+        </section>
+
+        <section class="panel" id="what-we-are-not" data-panel>
+          <h2>{title('what-we-are-not')}</h2>
+          <p class="lead">{s.not.lead}</p>
+          <dl class="rows">{s.not.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>

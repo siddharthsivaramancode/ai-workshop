@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { program as p, sessions, rhythm, habits, shipped, outcomes } from '../content/site';
+import { href } from '../lib/url';
+---
+<Base path="/program" accent="knowledge">
+  <header class="wrap page-head">
+    <h1>{p.h1}</h1>
+    <p class="intro">{p.intro}</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" data-tabs>
+      <nav class="tablist session-tabs" aria-label={p.switcherLabel}>
+        {sessions.map((s) => <a href={`#session-${s.n}`} data-tab={`session-${s.n}`} id={`tab-session-${s.n}`}><span class="mono">{String(s.n).padStart(2, '0')}</span>{s.name}</a>)}
+      </nav>
+      {sessions.map((s) => (
+        <section class="panel session-panel" id={`session-${s.n}`} data-panel>
+          <h2>Session {s.n}: {s.name}</h2>
+          <p class="goal">{s.goal}</p>
+          <dl class="rows">
+            <div><dt>{p.fields.lesson}</dt><dd>{s.lesson}</dd></div>
+            <div class="ethics-row"><dt><a href={href('/safety#position')}>{p.fields.checkpoint}</a></dt><dd>{s.checkpoint}</dd></div>
+            <div><dt>{p.fields.lab}</dt><dd>{s.lab}</dd></div>
+            <div><dt>{p.fields.able}</dt><dd>{s.able}</dd></div>
+          </dl>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="wrap block" id="habits">
+    <h2>{p.habitsTitle}</h2>
+    <ol class="rows numbered">{habits.map((h) => <li><strong>{h.name}</strong><span>{h.text}</span></li>)}</ol>
+  </section>
+
+  <section class="wrap block columns" id="shipped">
+    <div><h2>{p.shippedTitle}</h2><ul class="plain">{shipped.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>{p.leaveTitle}</h2><ul class="plain">{outcomes.map((x) => <li>{x}</li>)}</ul></div>
+  </section>
+
+  <section class="wrap block">
+    <h2>{p.rhythmTitle}</h2>
+    <ol class="rhythm">{rhythm.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ol>
+    <p class="note">{p.rhythmNote}</p>
+  </section>
+</Base>
