@@ -76,9 +76,11 @@ html:not(.js) .tool { display: none; }
 .facts { display: grid; grid-template-columns: repeat(5, auto); border-top: 1px solid var(--line); }
 .facts li { padding-block: 20px; font-family: var(--display); font-size: clamp(1.1rem, .9rem + .7vw, 1.6rem); }
 .facts li + li { border-left: 1px solid var(--line); padding-left: 20px; }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .world { width: 100%; height: 44vh; bottom: auto; }
   .hero-text { justify-content: flex-end; padding-top: 38vh; }
+}
+@media (max-width: 760px) {
   .facts { grid-template-columns: 1fr 1fr; }
   .facts li { padding-block: 11px; border-top: 1px solid var(--line); margin-top: -1px; }
   .facts li + li { border-left: 0; padding-left: 0; }
