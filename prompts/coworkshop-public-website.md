@@ -98,7 +98,7 @@ Every number or claim needs a source from the repo (`curriculum/session-01-kicko
 - **Where:** Burch Library, 501 Poplar View Parkway, Collierville, TN 38017 (a public building, so it's fine to show)
 - **Sessions:** 1) How AI works + ethics overview 2) Privacy; plan and start a project 3) Finding bugs in AI-written code 4) Bias; debugging 5) Who owns AI work?; testing and accessibility 6) Demo day for families and library staff. Get the full details for each session from `curriculum/README.md` and the session plans.
 - **What we need from the library:** a meeting room with tables, power and a projector; Wi-Fi that allows GitHub, ChatGPT and browser dev tools; loaner laptops if available; help with listing, registration and holding the permission and photo-release forms; guidance on the adult-sponsor requirement. We also ask the library to **consider co-sponsoring**, because we have no budget for room fees.
-- **Leaders:** Siddharth (frontend designer, *conducting research* in AI ethics) and Sai (tool builder, *conducting research* in AI geolocation). **Never say either of them wrote or published a paper. Always use "Sai."**
+- **Leaders:** Siddharth (frontend designer) and Sai (tool builder, *conducting research* in AI geolocation). **Never say Sai wrote or published a paper. Always use "Sai."**
 - **Contact:** email only, `ultimateblooko@gmail.com`. **Never publish the home address or phone number from the proposal.**
 
 ### 6.2 Safety promise strip (on every page, above the footer)
@@ -139,7 +139,7 @@ Make it a sibling of the Session 1 deck: dark, keynote-like, precise, with **one
 - **Performance:** Lighthouse on mobile ≥ 90 for Performance and **100 for Accessibility, Best Practices and SEO**. The 3D scene lazy-loads after the first paint, drops to a static image on low-power devices or when WebGL fails, and pauses when the tab is hidden.
 - **Accessibility:** WCAG 2.2 AA. Everything works by keyboard with visible focus, has proper landmarks and alt text, and meets contrast on every text color. `prefers-reduced-motion` turns off the preloader, cursor, 3D motion and transitions, and the site must still look intentional with them off.
 - **Responsive:** check at 360, 390, 768, 1024, 1440 and 1920 px wide. On phones the menu becomes the full-screen overlay, the 3D gets lighter, and nothing overflows.
-- **Facts:** every age rule has a source link and a checked date. Every statistic is sourced from the repo. The program is never called "approved." The sponsor is never named. The address and phone number never appear (grep the built output for `Peyton`, `446-7068` and `Saiharshil` and confirm there are zero matches).
+- **Facts:** every age rule has a source link and a checked date. Every statistic is sourced from the repo. The program is never called "approved." The sponsor is never named. The address and phone number never appear (grep the built output for the home street name, home phone number and full first names, without writing them in this repo, and confirm there are zero matches).
 - **Visual check:** run the built site in headless Chrome. Screenshot every page at desktop and mobile widths, plus each `/program` session panel. Look at every screenshot and fix anything off. Check the console for errors.
 - **Links:** run a link checker on the built output under the GitHub Pages base path.
 

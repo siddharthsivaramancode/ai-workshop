@@ -73,6 +73,9 @@ const title = (id: string) => s.sections.find((x) => x.id === id)!.title;
           <dl class="rows">{s.privacy.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
           <h3>{s.privacy.neverTitle}</h3>
           <ul class="plain no two">{s.privacy.never.map((m) => <li>{m}</li>)}</ul>
+          <h3>{s.privacy.thinkTitle}</h3>
+          <ul class="plain two">{s.privacy.think.map((m) => <li>{m}</li>)}</ul>
+          <p class="note">{s.privacy.sortNote}</p>
         </section>
 
         <section class="panel" id="honesty" data-panel>
