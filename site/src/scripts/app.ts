@@ -140,47 +140,71 @@ function filterFaq(q: string) {
   $('[data-faq-count]')!.textContent = words.length ? `${shown} ${shown === 1 ? 'answer' : 'answers'}` : '';
 }
 
-/* ---------- ambient sound: off until asked ---------- */
+/* ---------- ambient sound: off until asked; a warm pad with soft bell notes ---------- */
 let audio: AudioContext | null = null;
 let gain: GainNode | null = null;
+let master: BiquadFilterNode | null = null;
+let chimeTimer = 0;
 let soundOn = false;
+const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+function chime() {
+  if (!soundOn || !audio || !master) return;
+  const now = audio.currentTime;
+  const osc = audio.createOscillator();
+  const env = audio.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
+  env.gain.setValueAtTime(0, now);
+  env.gain.linearRampToValueAtTime(0.16, now + 0.03);
+  env.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+  osc.connect(env).connect(master);
+  osc.start(now);
+  osc.stop(now + 2.5);
+  chimeTimer = window.setTimeout(chime, 2400 + Math.random() * 3600);
+}
 function toggleSound() {
   soundOn = !soundOn;
   if (!audio) {
     audio = new AudioContext();
     gain = audio.createGain();
     gain.gain.value = 0;
-    const filter = audio.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 520;
-    filter.connect(gain).connect(audio.destination);
-    [110, 164.81, 220.4, 277.18].forEach((f, i) => {
+    master = audio.createBiquadFilter();
+    master.type = 'lowpass';
+    master.frequency.value = 2200;
+    master.connect(gain).connect(audio.destination);
+    // A soft C major pad: root, fifth, octave, third and fifth above, each breathing slowly.
+    [130.81, 196, 261.63, 329.63, 392].forEach((f, i) => {
       const osc = audio!.createOscillator();
       const level = audio!.createGain();
       const lfo = audio!.createOscillator();
       const depth = audio!.createGain();
       osc.frequency.value = f;
-      level.gain.value = 0.25 - i * 0.045;
-      lfo.frequency.value = 0.05 + i * 0.023;
-      depth.gain.value = level.gain.value * 0.6;
+      level.gain.value = 0.2 - i * 0.025;
+      lfo.frequency.value = 0.06 + i * 0.027;
+      depth.gain.value = level.gain.value * 0.55;
       lfo.connect(depth).connect(level.gain);
-      osc.connect(level).connect(filter);
+      osc.connect(level).connect(master!);
       osc.start();
       lfo.start();
     });
   }
   audio.resume();
-  gain!.gain.setTargetAtTime(soundOn ? 0.09 : 0, audio.currentTime, 0.4);
+  gain!.gain.setTargetAtTime(soundOn ? 0.1 : 0, audio.currentTime, 0.5);
+  clearTimeout(chimeTimer);
+  if (soundOn) chimeTimer = window.setTimeout(chime, 900);
   paintSound();
 }
 function paintSound() {
   const b = $('[data-sound]');
   b?.setAttribute('aria-pressed', String(soundOn));
   b?.setAttribute('aria-label', soundOn ? 'Turn ambient sound off' : 'Turn ambient sound on');
+  const label = $('[data-sound] .label');
+  if (label) label.textContent = soundOn ? 'Sound on' : 'Sound';
 }
 document.addEventListener('visibilitychange', () => {
   if (!audio) return;
-  if (document.hidden) audio.suspend(); else if (soundOn) audio.resume();
+  if (document.hidden) { audio.suspend(); clearTimeout(chimeTimer); }
+  else if (soundOn) { audio.resume(); chimeTimer = window.setTimeout(chime, 900); }
 });
 
 /* ---------- global listeners (once) ---------- */
@@ -202,7 +226,7 @@ document.addEventListener('click', (e) => {
   link.closest('dialog')?.close();
   const m = e as MouseEvent;
   const world = $('[data-world].live') as (HTMLElement & { push?: () => Promise<string> }) | null;
-  if (world?.push && !calm.matches && innerWidth >= 760 && !m.metaKey && !m.ctrlKey && !m.shiftKey && m.button === 0
+  if (document.documentElement.dataset.page === 'home' && world?.push && !calm.matches && innerWidth >= 760 && !m.metaKey && !m.ctrlKey && !m.shiftKey && m.button === 0
     && /\/safety\/$/.test(link.pathname) && scrollY < innerHeight * 0.5) {
     e.preventDefault();
     const to = link.pathname + link.hash;

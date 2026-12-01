@@ -1,0 +1,94 @@
+/* One model per page, bigger and clearer page switching. Loaded after gallery.css. */
+
+/* ---- Switching pages: numbered links bottom-left, labelled arrows bottom-right ---- */
+body { padding-bottom: 92px; }
+body::after { height: 104px; }
+.room { display: flex; align-items: center; gap: 14px; bottom: 22px; }
+.room ol { display: flex; gap: 3px; }
+.room a { display: grid; place-items: center; min-width: 32px; height: 32px; padding-inline: 4px; border: 1px solid var(--line); border-radius: 2px; background: rgb(10 10 11 / .7); color: var(--chrome); font: .78rem/1 var(--mono); text-decoration: none; }
+.room a:hover { border-color: var(--text); color: var(--text); }
+.room a[aria-current] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.room-title { font: .78rem/1 var(--mono); color: var(--text); letter-spacing: .03em; }
+.turn { bottom: 16px; gap: 10px; align-items: stretch; }
+.turn .step, .turn .sound { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: auto; min-width: 52px; height: 52px; padding: 0 18px; border: 1px solid rgb(237 235 230 / .75); border-radius: 2px; background: rgb(10 10 11 / .88); color: var(--text); font: .88rem/1 var(--mono); letter-spacing: .03em; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.turn .step .arrow { font: 400 2rem/1 var(--mono); transform: translateY(-1px); }
+.turn .step:hover, .turn .step:focus-visible { background: var(--text); color: var(--bg); border-color: var(--text); }
+.turn .step.off { visibility: hidden; border: 0; padding: 0; min-width: 0; width: 0; }
+.turn .sound { border-color: var(--line); color: var(--chrome); }
+.turn .sound:hover { border-color: var(--text); color: var(--text); }
+.turn .sound[aria-pressed='true'] { border-color: var(--text); color: var(--text); background: rgb(237 235 230 / .12); }
+.turn :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.tip { bottom: 90px; }
+.badge { bottom: 92px; }
+@media (max-width: 760px) {
+  .turn .step .label { display: none; }
+  .turn .sound .label { display: none; }
+  .turn .step, .turn .sound { padding: 0; width: 56px; height: 56px; }
+}
+@media (max-width: 1500px) { .room-title { display: none; } }
+@media (max-width: 1300px) { html[data-page='home'] .room { display: none; } }
+@media (max-width: 900px) { .room { display: none; } }
+
+/* ---- Models ---- */
+main { position: relative; }
+.page-head, .tabs, .wrap { position: relative; z-index: 1; }
+.accent { position: absolute; z-index: 0; top: calc(var(--top) + 6px); right: max(2.2vw, 14px); pointer-events: none; }
+.accent a { pointer-events: auto; }
+.accent img { display: block; width: 100%; height: auto; }
+.bubble { margin: 0; max-width: 17ch; padding: 12px 16px; border: 1px solid var(--line); border-radius: 2px; background: rgb(10 10 11 / .82); color: var(--text); font: italic 400 1.3rem/1.2 var(--serif); }
+
+/* The bust: live 3D on Safety, a still elsewhere */
+.accent-bust { width: min(36vw, 560px); aspect-ratio: 1; -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); }
+.accent-bust .still, .accent-bust canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s; }
+.accent-bust canvas { opacity: 0; }
+.accent-bust.live canvas { opacity: 1; }
+.accent-bust.live .still { opacity: 0; }
+
+/* NEXBOT: the original is on Home; this copy smiles */
+.bot { position: relative; aspect-ratio: 900 / 940; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+.bot .eye { top: 17.8%; }
+.bot .smile { position: absolute; left: 42.2%; top: 21.6%; width: 13%; overflow: visible; fill: #fff; filter: drop-shadow(0 0 4px rgb(255 255 255 / .9)); mix-blend-mode: screen; animation: grin 6s ease-in-out infinite; }
+@keyframes grin { 0%, 100% { opacity: .95; } 50% { opacity: .75; } }
+.accent-bot { width: min(32vw, 470px); }
+.accent-bot .bubble { position: absolute; left: -8%; bottom: 14%; transform: translateX(-30%); }
+
+/* The little robot: Families and the 404 page */
+.accent-cute { width: min(28vw, 400px); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.accent-cute .bubble { max-width: 22ch; text-align: center; }
+.accent-cute .touch { display: inline-block; padding: 15px 28px; background: var(--text); color: var(--bg); border: 1px solid var(--text); border-radius: 2px; font: .95rem/1 var(--mono); letter-spacing: .04em; text-decoration: none; }
+.accent-cute .touch:hover, .accent-cute .touch:focus-visible { background: var(--bg); color: var(--text); }
+
+/* The globe: Library */
+.accent-globe { width: min(26vw, 380px); aspect-ratio: 1; }
+.accent-globe svg { width: 100%; height: 100%; fill: none; stroke: var(--chrome); stroke-width: 1; overflow: visible; }
+.accent-globe .m { transform-origin: 100px 100px; animation: roll 9s linear infinite; }
+.accent-globe .m2 { animation-delay: -3s; }
+.accent-globe .m3 { animation-delay: -6s; }
+@keyframes roll { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.03); } }
+
+/* Bust and robot together: About */
+.accent-pair { width: min(40vw, 560px); display: flex; align-items: flex-end; }
+.accent-pair .pair-bust { width: 56%; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.accent-pair .pair-bot { width: 46%; margin-left: -4%; }
+
+/* A chrome ball and ring: FAQ */
+.accent-chrome { width: min(24vw, 330px); aspect-ratio: 1; }
+.accent-chrome .ball { position: absolute; inset: 14% 22% 22% 14%; border-radius: 50%; background: radial-gradient(circle at 32% 26%, #fff 0 5%, #d6d7db 14%, #7b7c83 36%, #17181c 60%, #cfd0d5 80%, #34353a 100%); box-shadow: 0 30px 50px -12px rgb(0 0 0 / .8); animation: bob 7s ease-in-out infinite; }
+.accent-chrome .ring { position: absolute; inset: 40% 2% 18% 36%; border-radius: 50%; border: 6px solid transparent; background: linear-gradient(135deg, #f4f4f6, #55565c 45%, #d9dade) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0); transform: rotate(-24deg); animation: bob 9s ease-in-out -2s infinite; }
+.accent-chrome .pip { position: absolute; left: 62%; top: 8%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #fff, #8d8e94 45%, #1b1c20); animation: bob 6s ease-in-out -1s infinite; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+@media (max-width: 900px) {
+  .accent { position: relative; top: auto; right: auto; margin: 8px var(--gutter) 0 auto; }
+  .accent-bust { width: min(66vw, 320px); }
+  .accent-bot { width: min(62vw, 300px); }
+  .accent-bot .bubble { transform: none; left: -4%; bottom: 8%; font-size: 1.05rem; }
+  .accent-cute { width: min(78vw, 360px); }
+  .accent-globe { width: min(46vw, 210px); }
+  .accent-pair { width: min(78vw, 360px); }
+  .accent-chrome { width: min(42vw, 190px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot .smile, .accent-globe .m, .accent-chrome span { animation: none !important; }
+}
+@media print { .accent, .room, .turn { display: none !important; } }

@@ -440,8 +440,18 @@ export const ui = {
   soundOff: 'Turn ambient sound off',
   shortcuts: 'Single-key shortcuts',
   shortcutsHelp: 'Arrow keys change page. Number keys switch sessions on the Program page.',
-  tip: 'Tip: press ⌘K or Ctrl+K to search.',
+  tip: 'Tip: ← → change page, ⌘K searches.',
   prev: 'Previous',
   next: 'Next',
   notFound: 'That page is not here. Use the navigation above, or search.',
+};
+
+// One model per page: who is on which page, and what they say.
+export const models = {
+  bust: { alt: 'A marble bust, turned toward the cursor, standing for human judgment.' },
+  nexbot: { alt: 'NEXBOT, a friendly dark robot with LED eyes and a dotted smile.', say: 'Hi! I’m fast. You’re the one who checks my work.' },
+  cute: { alt: 'A small silver robot with two round eyes, standing on a cube in a pool of light.', say: 'Questions about the workshop? Ask us. No question is too small.', touch: 'Get in touch' },
+  globe: { alt: 'A wireframe globe slowly turning.' },
+  pair: { alt: 'The marble bust and the smiling robot side by side: a person who questions and a machine that answers.' },
+  chrome: { alt: 'A chrome ball and ring, floating.' },
 };

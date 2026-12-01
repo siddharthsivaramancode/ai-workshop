@@ -24,7 +24,7 @@ Loaded in headless Chrome with `@splinetool/runtime` 2.0.225, listing every obje
 | File | What is really in it | Used? |
 |---|---|---|
 | `machine-figure.splinecode` (115 objects, 12 start events, 2 look-at events) | A glossy black humanoid with two dot-matrix "eyes" on a dark visor. The default scene has a light grey backdrop and a large **NEXBOT** logo (object `logo`). The face video appears as dots, not hexagons. Matcap-style materials. | Yes, as a lit still: logo hidden, background removed, turned toward the bust, rim light added. |
-| `chrome-objects.splinecode` (22 objects, 3 events) | **Not chrome instruments.** A small cute robot (objects `Cuerpo`, `Cabeza`, `Ears`, `Ojos`) on a cube, under a purple and pink spotlight, with a pink-to-blue gradient "Get in touch" button (`Button`, `Text`, `Botón`) that links to a third-party designer's LinkedIn profile. | **No.** Its palette breaks the brief, and the link is another person's. |
+| `chrome-objects.splinecode` (22 objects, 3 events) | **Not chrome instruments.** A small cute robot (objects `Cuerpo`, `Cabeza`, `Ears`, `Ojos`) on a cube, under a purple and pink spotlight, with a pink-to-blue gradient "Get in touch" button (`Button`, `Text`, `Botón`) that links to a third-party designer's LinkedIn profile. | **Yes, as the little bot** on Families and the 404 page. Rendered as a still with the button hidden and the colours graded to marble greys. The real "Get in touch" button is HTML and opens an email to the workshop address, not the LinkedIn link. |
 | `type-layout.splinecode` (47 objects) | As described: giant outlined "TICK TOCK" (object `Tick Tock`, Mohave), a rotating "Scroll Down" badge, a globe icon, plus a prism-like glass cube and sparkle marks. | Reference only. The badge and globe are redrawn in SVG with our own words. |
 
 The chrome instruments on Home (spheres, a ring, a capsule) are modelled in code with a painted matcap.
@@ -50,6 +50,25 @@ I used a hybrid, not either option in the brief:
 - **The transition** creates its own WebGL context only after the scene's context has been destroyed, so there is never more than one.
 - **To make the figure live** (turning its head and eyes), export the figure's objects from Spline as GLB. That would let the three.js scene host it. This needs your decision and your Spline account.
 - Capture tools (`tools/`): render the figure, grade it, and render the scene stills. Chrome is driven directly; no server is started.
+
+### One model per page (second round)
+
+| Page | Model | Why |
+|---|---|---|
+| Home | Marble bust (live 3D) and the **original** NEXBOT, side by side | The opening image of the whole idea: the human who questions and the machine that answers. |
+| Program | NEXBOT again, now **smiling** (LED-dot smile) with a friendly line: "Hi! I'm fast. You're the one who checks my work." | The page about building with AI: the machine is a helper, and the teen checks it. |
+| Safety & Ethics | The bust, live, turning toward the cursor | Human judgment, philosophy, ethics. |
+| Families | The little silver bot with a "Get in touch" button | Parents with questions: a small, reassuring character next to the contact action. |
+| 404 | The little bot again ("This page isn't here. I looked everywhere.") | Mascots suit empty and error moments. |
+| Library | A slowly turning wireframe globe (SVG, our own) | A spec sheet for staff; calm and printable. |
+| About | The bust and the smiling NEXBOT together, small | The thinker and the machine, introduced. |
+| FAQ | A chrome ball and ring (CSS) | A light, curious object that does not compete with the answers. |
+
+**Where the references pointed** (web search, not research): mascots are most useful in welcome, empty-state and error moments, and near a contact action where a small, calm pose reassures; large illustrations should not push a form or an answer list down. That is why the little bot is small and sits beside the contact button, and why the FAQ gets a quiet object instead of a character. Sources: a developer guide on placing mascots beyond onboarding (dev.to), Smashing Magazine's article on mascots in web design, and Awwwards' contact-page galleries.
+
+**Switching pages** is now more visible: labelled, larger Previous and Next arrows bottom-right (with the page name), numbered page links 01 to 07 bottom-left on wide screens (current page filled), and a visible Sound button. Arrow keys still work.
+
+**Sound** is friendlier: a soft C major pad with gentle bell notes from a pentatonic scale, kept quiet. It is still off until the visitor turns it on.
 
 ### Decisions at this checkpoint
 

@@ -2,12 +2,14 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Base from '../layouts/Base.astro';
+import Accent from '../components/Accent.astro';
 import { library as l, email } from '../content/site';
 import { href, asset } from '../lib/url';
 // The button switches on by itself once public/proposal.pdf exists.
 const hasProposal = existsSync(join(process.cwd(), 'public', 'proposal.pdf'));
 ---
 <Base path="/library" accent="building">
+  <Accent kind="globe" />
   <header class="wrap page-head">
     <h1>{l.h1}</h1>
     <p class="intro">{l.intro}</p>

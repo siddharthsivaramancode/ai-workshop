@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Accent from '../components/Accent.astro';
 import { safety as s, checkpoints, ageRows, checked, checkedISO, email, habits } from '../content/site';
 import { href } from '../lib/url';
 const title = (id: string) => s.sections.find((x) => x.id === id)!.title;
 ---
 <Base path="/safety">
+  <Accent kind="bust" />
   <header class="wrap page-head">
     <h1>{s.h1}</h1>
     <p class="intro">{s.intro}</p>

@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Accent from '../components/Accent.astro';
 import { about as a, repo, email } from '../content/site';
 import { href } from '../lib/url';
 ---
 <Base path="/about">
+  <Accent kind="pair" />
   <header class="wrap page-head">
     <h1>{a.h1}</h1>
   </header>
