@@ -54,7 +54,7 @@
 
 ## Revised brief, December 1, 2026
 
-- **Siddharth's bio:** the brief says "conducting research in AI ethics"; `CLAUDE.md` now says frontend designer only. The repo wins, and the site follows it.
+- **Siddharth's bio:** frontend designer only, following `CLAUDE.md`.
 - **"Demoed by leaders only" (Lovable, Replit):** the site does not promise this. See the Lovable row above.
 - **GSAP, Motion and React islands:** still not used (see Technical choices).
 - **Added:** the "Think twice" list from the Session 2 privacy sort, the full third outcome from `curriculum/README.md`, and the corner page index on screens 1100px and wider. The workflow is now `.github/workflows/pages.yml`.

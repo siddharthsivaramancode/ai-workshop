@@ -98,7 +98,7 @@ Every number or claim needs a source from the repo (`curriculum/session-01-kicko
 - **Where:** Burch Library, 501 Poplar View Parkway, Collierville, TN 38017 (a public building, so it's fine to show)
 - **Sessions:** 1) How AI works + ethics overview 2) Privacy; plan and start a project 3) Finding bugs in AI-written code 4) Bias; debugging 5) Who owns AI work?; testing and accessibility 6) Demo day for families and library staff. Get the full details for each session from `curriculum/README.md` and the session plans.
 - **What we need from the library:** a meeting room with tables, power and a projector; Wi-Fi that allows GitHub, ChatGPT and browser dev tools; loaner laptops if available; help with listing, registration and holding the permission and photo-release forms; guidance on the adult-sponsor requirement. We also ask the library to **consider co-sponsoring**, because we have no budget for room fees.
-- **Leaders:** Siddharth (frontend designer, *conducting research* in AI ethics) and Sai (tool builder, *conducting research* in AI geolocation). **Never say either of them wrote or published a paper. Always use "Sai."**
+- **Leaders:** Siddharth (frontend designer) and Sai (tool builder, *conducting research* in AI geolocation). **Never say Sai wrote or published a paper. Always use "Sai."**
 - **Contact:** email only, `ultimateblooko@gmail.com`. **Never publish the home address or phone number from the proposal.**
 
 ### 6.2 Safety promise strip (on every page, above the footer)
