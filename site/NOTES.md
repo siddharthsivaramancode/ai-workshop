@@ -36,7 +36,7 @@ Opening these scenes with Spline's runtime makes **requests to other companies' 
 ### Licences and credits (please confirm)
 
 - Spline's documentation says community files are **CC BY 4.0**; its terms name a "Standard Commercial License". CC BY needs the creator credited. The files carry **no creator or licence text**, so I cannot name creators.
-- `machine-figure` shows a NEXBOT logo, and Spline's community page lists a scene called "NEXBOT - robot character concept". I could not confirm it is the same file. **Please send me the Spline Community link for each file you used** so the footer can credit the right creator. The footer currently says "NEXBOT robot character concept, from the Spline Community (CC BY 4.0)", which is my best guess.
+- `machine-figure` shows a NEXBOT logo, and Spline's community page lists a scene called "NEXBOT - robot character concept". I could not confirm it is the same file. **Please send me the Spline Community link for each file you used** so the footer can credit the right creator. The footer says only "a scene from the Spline Community". It names no creator and claims no licence, because neither could be verified. The owner says Spline told them credit is not required; if the file's own licence label confirms that, delete that sentence from `footer.credits` in `site.ts`.
 - Spline's terms require account holders to be 18 or older. Anyone exporting from Spline needs to meet that.
 - Marble bust: Poly Haven `marble_bust_01`, **CC0** (no credit needed; credited anyway). Downloaded at 1K, compressed with meshopt and WebP to 352 KB as `public/3d/marble-bust.glb`.
 

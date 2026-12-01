@@ -411,7 +411,7 @@ export const footer = {
     'This site uses no cookies, analytics, or trackers, and collects no information.',
   ],
   promiseTitle: 'Our safety promise',
-  credits: 'Marble bust: “marble_bust_01” from Poly Haven (CC0). Robot figure: NEXBOT robot character concept, from the Spline Community (CC BY 4.0), shown here as a still with its logo removed and lighting adjusted. Built with Astro, three.js and Lenis (MIT). Type: Mohave, Instrument Serif, Inter and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
+  credits: 'Marble bust: “marble_bust_01” from Poly Haven (CC0). Robot figure: a scene from the Spline Community, shown here as a still with its logo removed and lighting adjusted. Built with Astro, three.js and Lenis (MIT). Type: Mohave, Instrument Serif, Inter and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
   accessibility: 'Accessibility statement',
   contact: 'Contact',
   source: 'Source on GitHub',
