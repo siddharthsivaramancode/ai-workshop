@@ -34,7 +34,7 @@ button on the Library page becomes a download button on its own.
 
 ## Publish
 
-Pushing a change under `site/` to `main` runs `.github/workflows/deploy-site.yml`, which builds, checks links and deploys.
+Pushing a change under `site/` to `main` runs `.github/workflows/pages.yml`, which builds, checks links and deploys.
 Pull requests are built and link-checked but not deployed. One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 
 ## Where things are
