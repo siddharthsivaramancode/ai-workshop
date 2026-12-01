@@ -10,7 +10,7 @@ const to = join(root, 'public/rt');
 if (!existsSync(from)) throw new Error('Run npm install first: @splinetool/runtime is missing.');
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
-const skip = /\.(br|gz)$|^runtime\.standalone|^runtime\.cjs$|webgpu/i;
+const skip = /\.(br|gz)$|^runtime\.standalone|^runtime\.cjs$/i;
 cpSync(from, to, { recursive: true, filter: (src) => !skip.test(src.split(/[\/]/).pop()) });
 for (const f of ['draco_wasm_wrapper.js', 'draco_decoder.wasm']) cpSync(join(root, 'node_modules/three/examples/jsm/libs/draco', f), join(to, f));
 console.log('Spline runtime copied to public/rt');
