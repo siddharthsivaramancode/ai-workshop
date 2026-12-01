@@ -9,28 +9,37 @@ import { href } from '../lib/url';
     <h1>{f.h1}</h1>
     <p class="intro">{f.intro}</p>
   </header>
-  <section class="wrap block">
-    <h2>{f.expectTitle}</h2>
-    <dl class="rows">{f.expect.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-  </section>
-  <section class="wrap block columns" id="forms">
-    <div>
-      <h2>{f.formsTitle}</h2>
-      <dl class="stack">{f.forms.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-      <p class="flag">{f.formsNote}</p>
+  <div class="wrap">
+    <div class="tabs" data-tabs>
+      <nav class="tablist" aria-label={f.tabsLabel}>
+        {f.tabs.map((t) => <a href={`#${t.id}`} data-tab={t.id} id={`tab-${t.id}`}>{t.label}</a>)}
+      </nav>
+      <section class="panel" id="expect" data-panel>
+        <h2>{f.expectTitle}</h2>
+        <dl class="rows">{f.expect.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      </section>
+      <section class="panel" id="forms" data-panel>
+        <div class="columns">
+          <div>
+            <h2>{f.formsTitle}</h2>
+            <dl class="stack">{f.forms.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+            <p class="flag">{f.formsNote}</p>
+          </div>
+          <div>
+            <h2>{f.devicesTitle}</h2>
+            <ul class="plain">{f.devices.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="accounts" data-panel>
+        <h2>{f.accountsTitle}</h2>
+        <dl class="rows">{f.accounts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <p><a href={href('/safety#age-rules')}>See every tool’s age rule and its source</a></p>
+      </section>
+      <section class="panel" id="family-faq" data-panel>
+        <h2>{f.faqTitle}</h2>
+        <FaqList items={faqs.filter((x) => x.family)} />
+      </section>
     </div>
-    <div id="devices">
-      <h2>{f.devicesTitle}</h2>
-      <ul class="plain">{f.devices.map((d) => <li>{d}</li>)}</ul>
-    </div>
-  </section>
-  <section class="wrap block" id="accounts">
-    <h2>{f.accountsTitle}</h2>
-    <dl class="rows">{f.accounts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-    <p><a href={href('/safety#age-rules')}>See every tool’s age rule and its source</a></p>
-  </section>
-  <section class="wrap block" id="family-faq">
-    <h2>{f.faqTitle}</h2>
-    <FaqList items={faqs.filter((x) => x.family)} />
-  </section>
+  </div>
 </Base>
