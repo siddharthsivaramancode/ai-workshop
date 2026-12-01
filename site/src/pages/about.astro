@@ -14,6 +14,15 @@ import { href } from '../lib/url';
     <h2>{a.whyTitle}</h2>
     <div>{a.why.map((p) => <p class="lead">{p}</p>)}</div>
   </section>
+  <section class="wrap block" id="background">
+    <h2>{a.backgroundTitle}</h2>
+    <p class="lead">{a.backgroundLead}</p>
+    <dl class="rows">
+      {a.background.map((b) => <div><dt>{b.title}</dt><dd>{b.text} <a href={b.href} rel="noreferrer">{b.source}</a></dd></div>)}
+    </dl>
+    <p class="note">{a.backgroundLimits}</p>
+    <p><a href={href('/program#habits')}>{a.backgroundLink}</a></p>
+  </section>
   <section class="wrap block">
     <h2>{a.believeTitle}</h2>
     <dl class="rows">{a.beliefs.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
