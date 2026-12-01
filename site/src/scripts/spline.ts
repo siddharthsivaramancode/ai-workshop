@@ -42,6 +42,12 @@ let shimmed = false;
 let active: { frame: HTMLElement; app: App; canvas: HTMLCanvasElement; off?: () => void } | null = null;
 let loading: HTMLElement | null = null;
 let io: IntersectionObserver | null = null;
+// Scenes are heavy, so they wake on the visitor's first move, touch or key. Until then the still shows,
+// and the page's own loading stays fast.
+let awake = false;
+let wakeFn: (() => void) | null = null;
+const sleepTest = () => !!(window as unknown as { __cwSleep?: boolean }).__cwSleep;
+const WAKE = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
 
 function shim() {
   if (shimmed) return;
@@ -125,10 +131,20 @@ export function mountScenes() {
   const frames = [...document.querySelectorAll<HTMLElement>('[data-spline]')];
   if (!frames.length) return;
   base = document.documentElement.dataset.base ?? '/';
+  const visible = new Set<HTMLElement>();
+  const wake = () => {
+    awake = true;
+    WAKE.forEach((n) => removeEventListener(n, wake));
+    visible.forEach((f) => { if (f.isConnected) start(f); });
+  };
+  wakeFn = wake;
+  if (capture() && !sleepTest()) awake = true;
+  else if (!awake) WAKE.forEach((n) => addEventListener(n, wake, { passive: true, once: true }));
   io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const frame = e.target as HTMLElement;
-      if (e.isIntersecting) start(frame);
+      if (e.isIntersecting) visible.add(frame); else visible.delete(frame);
+      if (e.isIntersecting && awake) start(frame);
       else if (active?.frame === frame) dispose();
       else if (loading === frame) loading = null;
     }
@@ -138,6 +154,8 @@ export function mountScenes() {
 
 export function unmountScenes() {
   io?.disconnect();
+  if (wakeFn) WAKE.forEach((n) => removeEventListener(n, wakeFn!));
+  wakeFn = null;
   loading = null;
   dispose();
 }
