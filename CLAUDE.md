@@ -7,7 +7,7 @@ Guidance for Claude agents working in this repo. Read this first, then `docs/dec
 **Build it. Ship it. Question it.** is a free, peer-led AI builder workshop for teens (13–18) at Burch Library in Collierville, TN. It runs 6 weekly sessions of about 70 minutes for 10–15 mostly beginner teens and ends with a demo day. Each teen builds one small website with AI help and learns how AI works, where it fails, and the ethics around it.
 
 **People**
-- **Siddharth** (co-founder): frontend designer, conducting research in AI ethics.
+- **Siddharth** (co-founder): frontend designer.
 - **Sai** (co-founder): tool builder, conducting research in AI geolocation.
 - **Adult sponsor:** not chosen yet. They run all 18+ tools (Claude, Claude Code) on the projector.
 
@@ -43,7 +43,7 @@ Session rhythm (2–5): check-in 5 · Checkpoint 12–15 · skill lesson 5–10 
 ## Hard rules
 
 - **Minors' privacy.** The repo is public. First names only for teens and leaders, in slides *and* speaker notes. No schools, grades, photos of people, or personal details. Teens never use their real name as a GitHub username.
-- **Leaders' bios.** Siddharth and Sai are *conducting research* in AI ethics / AI geolocation. Never say they wrote or published a research paper. Use "Sai", not his full first name.
+- **Leaders' bios.** Siddharth is a frontend designer. Sai is *conducting research* in AI geolocation. Never say Sai wrote or published a research paper. Use "Sai", not his full first name.
 - **Age rules.** Claude and Claude Code are 18+: teens never log in; only the adult sponsor demos them. Teens use ChatGPT (13+, parent permission under 18), Gemini teen accounts, learning modes (ChatGPT Study mode, Gemini Guided Learning, CS50 Duck), and GitHub/Pages (13+). Lovable and Replit are adults-only or need a parent; leaders demo those. Recheck age rules before stating them; they change.
 - **Static sites only.** No logins, databases, API keys, or collecting anyone's info.
 - **Facts need sources.** Numbers in the deck and plans are sourced in `curriculum/session-01-kickoff.md` ("Sources for the facts"). Don't add a statistic without one.
