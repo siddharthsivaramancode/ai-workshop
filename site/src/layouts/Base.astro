@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/extra.css';
 import '../styles/gallery.css';
+import '../styles/models.css';
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import display from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
@@ -109,11 +110,16 @@ const fontCss = [face('Inter', inter, '100 900'), face('Bebas Neue', display, '4
     </div>
   </footer>
 
-  {index >= 0 && <p class="room" aria-hidden="true"><span>{two(index + 1)} / {two(pages.length)}</span> — {pages[index].title}</p>}
-  <nav class="turn" aria-label="Sound, previous and next page">
-    <button type="button" class="needs-js" data-sound aria-pressed="false" aria-label={ui.soundOn}><Icon name="sound" size={18} /></button>
-    {prev && <a data-prev href={href(prev.path)} aria-label={`${ui.prev}: ${prev.title}`}>←</a>}
-    {next && <a data-next href={href(next.path)} aria-label={`${ui.next}: ${next.title}`}>→</a>}
+  {index >= 0 && (
+    <nav class="room" aria-label="Go to page">
+      <ol>{pages.map((p, i) => <li><a href={href(p.path)} aria-label={`${two(i + 1)}: ${p.title}`} aria-current={i === index ? 'page' : undefined}>{two(i + 1)}</a></li>)}</ol>
+      <span class="room-title" aria-hidden="true">{pages[index].title}</span>
+    </nav>
+  )}
+  <nav class="turn" aria-label="Previous page, next page and sound">
+    <button type="button" class="needs-js sound" data-sound aria-pressed="false" aria-label={ui.soundOn}><Icon name="sound" size={20} /><span class="label">Sound</span></button>
+    {prev ? <a class="step" data-prev href={href(prev.path)} aria-label={`${ui.prev}: ${prev.title}`}><span class="arrow" aria-hidden="true">←</span><span class="label">{prev.nav}</span></a> : <span class="step off" aria-hidden="true"></span>}
+    {next ? <a class="step" data-next href={href(next.path)} aria-label={`${ui.next}: ${next.title}`}><span class="label">{next.nav}</span><span class="arrow" aria-hidden="true">→</span></a> : <span class="step off" aria-hidden="true"></span>}
   </nav>
 
   <dialog class="hall" id="menu" aria-label={ui.menu}>

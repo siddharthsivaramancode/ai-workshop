@@ -158,7 +158,16 @@ async function build(host: Host, small: boolean) {
     camera.updateProjectionMatrix();
     halfH = distance * Math.tan((camera.fov * Math.PI) / 360);
     halfW = halfH * camera.aspect;
+    const alone = host.dataset.variant === 'bust';
     const tall = camera.aspect < 0.9;
+    if (alone) {
+      bustHeight = Math.min(halfH * 1.5, halfW * 1.5);
+      bust.scale.setScalar(bustHeight);
+      bust.position.set(0, halfH * 0.04, 0);
+      floor.position.y = bust.position.y - bustHeight * 0.52;
+      instruments.forEach((m) => { m.visible = false; });
+      return;
+    }
     bustHeight = tall ? Math.min(halfH * 0.78, halfW * 1.35) : Math.min(halfH * 1.34, halfW * 0.82);
     bust.scale.setScalar(bustHeight);
     bust.position.set(-halfW * (tall ? 0.46 : 0.55), tall ? halfH * 0.38 : halfH * 0.06, 0);
@@ -181,7 +190,7 @@ async function build(host: Host, small: boolean) {
 
   const render = () => {
     // The bust faces the machine (to the right) and turns its gaze toward the cursor.
-    bust.rotation.set(y * 0.18, 0.55 + x * 0.7 + Math.sin(t * 0.22) * 0.05, 0);
+    bust.rotation.set(y * 0.18, (host.dataset.variant === 'bust' ? 0.25 : 0.55) + x * 0.7 + Math.sin(t * 0.22) * 0.05, 0);
     instruments.forEach((m, i) => {
       const [sx, sy, z] = spots[i];
       m.position.set(sx * halfW + Math.sin(t * 0.17 + i * 2) * 0.18 - x * (0.3 + i * 0.09), sy * halfH + Math.sin(t * 0.31 + i) * 0.14 + y * (0.25 + i * 0.05), z);
