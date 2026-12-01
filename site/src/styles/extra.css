@@ -1,6 +1,5 @@
 /* Styles for the Program, Families, Library and FAQ pages. */
 html:not(.js) .needs-js { display: none; }
-.tip { right: 20px; left: auto; bottom: auto; top: calc(var(--top) + 12px); translate: none; }
 .stack > div { padding: 16px 0; border-top: 1px solid var(--line); }
 .stack dt { font: 400 1.35rem/1.25 var(--display); }
 .stack dd { margin: 6px 0 0; }
@@ -19,26 +18,17 @@ html:not(.js) .needs-js { display: none; }
   .columns { display: block; }
 }
 
-@media (max-width: 400px) {
-  .top { gap: 10px; padding-inline: 12px; }
-  .tools { gap: 0; }
-  .tool { min-width: 36px; padding: 0 4px; }
-  .mobile-safety { padding: 4px 8px; }
-  .brand { font-size: 1.25rem; }
-}
 
 .columns { row-gap: 48px; }
 
 /* Cheaper first render: skip offscreen sections, and hide inactive tab panels before scripts run. */
 @media screen {
   .promise, .foot { content-visibility: auto; contain-intrinsic-size: auto 340px; }
-  .block ~ .block, .doors, .split, .next-steps { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+  .block ~ .block, .split { content-visibility: auto; contain-intrinsic-size: auto 520px; }
   html.js [data-tabs]:not([data-ready]) [data-panel] ~ [data-panel]:not(:target) { display: none; }
   html.js [data-tabs]:not([data-ready]):has([data-panel]:target) [data-panel]:not(:target) { display: none; }
 }
 
-.pager { position: relative; z-index: 1; background: var(--bg); }
-@media (max-width: 1140px) { .top { backdrop-filter: none; background: var(--bg); } }
 
 @media print {
   .rows { margin: 8pt 0; }
