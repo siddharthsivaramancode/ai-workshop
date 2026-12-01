@@ -73,7 +73,7 @@ export const pillars = [
 export const outcomes = [
   'A live website at a public URL that they built with AI help and can explain line by line.',
   'One specific example of the AI being wrong, and how they caught it.',
-  'A real understanding of how AI works and where it can be unfair or harmful.',
+  'A real understanding of how AI works (tokens, embeddings, attention, training, context), how a language model differs from other AI and from chatbots and agents, and where AI can be unfair or harmful.',
 ];
 
 export const promises = [
@@ -243,6 +243,9 @@ export const safety = {
     ],
     neverTitle: 'Never put this in a prompt',
     never: ['Passwords', 'Home addresses', 'Phone numbers', 'School names', 'Photos of people', 'Other people’s private information'],
+    thinkTitle: 'Think twice',
+    think: ['Your first name', 'Your pet’s name', 'Your city'],
+    sortNote: 'The Session 2 Checkpoint has teens sort details like these into safe, depends and not safe. Details that seem harmless alone can identify someone when combined.',
   },
   honesty: {
     lead: 'Using AI is fine here. Hiding it, or shipping code you do not understand, is not.',

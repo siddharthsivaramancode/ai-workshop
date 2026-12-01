@@ -102,7 +102,7 @@ const fontCss = `@font-face{font-family:'Inter';src:url(${inter}) format('woff2'
       {next ? <a class="pager-link next" data-next href={href(next.path)}><span>{ui.next}</span><strong>{next.title}</strong></a> : <span></span>}
     </nav>
   )}
-  {index >= 0 && <p class="corner" aria-hidden="true"><span class="mono">{two(index + 1)} / {two(pages.length)}</span> {pages[index].title}</p>}
+  {index >= 0 && <p class="corner" aria-hidden="true"><span class="mono">{two(index + 1)} / {two(pages.length)}</span> — {pages[index].title}</p>}
 
   <section class="promise" aria-labelledby="promise-title">
     <div class="wrap">
