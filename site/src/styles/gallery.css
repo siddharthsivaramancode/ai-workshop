@@ -134,7 +134,7 @@ html.no-wipe::view-transition-old(root), html.no-wipe::view-transition-new(root)
 .pillars li { border-top: 1px solid var(--line); }
 .pillars li a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 30ch); gap: 8px 40px; align-items: end; text-decoration: none; padding-block: 8px 20px; }
 .pillars .word { font: 400 clamp(4.2rem, 1rem + 11.5vw, 15rem)/.86 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: var(--outline) var(--chrome); transition: color .3s var(--ease); letter-spacing: .005em; }
-.pillars [data-pillar='ethics'] .word { -webkit-text-stroke-color: var(--ethics); color: rgb(143 211 165 / .16); }
+.pillars [data-pillar='ethics'] .word { -webkit-text-stroke: 2px var(--ethics); }
 .pillars a:hover .word, .pillars a:focus-visible .word { color: var(--text); }
 .pillars [data-pillar='ethics'] a:hover .word, .pillars [data-pillar='ethics'] a:focus-visible .word { color: var(--ethics); }
 .pillars .say { color: var(--dim); line-height: 1.5; padding-bottom: 12px; transition: color .3s; }
