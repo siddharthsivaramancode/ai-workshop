@@ -1,5 +1,63 @@
 # Notes
 
+## Redesign: "The Thinker and the Machine" (first checkpoint: Home, menu, Home to Safety)
+
+### Why the previous design looked generic
+
+Status after this checkpoint: **fixed** = gone on Home, the frame and the menu; **later** = still true on the inner pages until they are restyled.
+
+1. A row of pill buttons as the top navigation, the most common SaaS pattern. **Fixed**: a minimal frame with Menu and a mint Safety button.
+2. The 3D was three small abstract shapes in a half-width box. Nothing connected them to the program. **Fixed**: one full-bleed scene with the bust, the figure and the headline.
+3. Every page was a stack of text sections divided by hairlines, so no page felt different. **Later**.
+4. A refined serif for headlines, a look used by countless editorial templates, with an accent colour that changed per page (mint, amber, coral). That diluted the one colour that should mean safety. **Fixed**: one display face, and mint only for Ethics and safety.
+5. Three equal bordered columns for the pillars, a card grid in all but name. **Fixed**: three huge outlined words.
+6. A row of five icon-and-text promises. The icons added nothing. **Fixed** here: text only, still linked to Safety.
+7. A generic ring preloader that said nothing about the course. **Fixed**: LED dots that gather into the figure's face.
+8. A plain left-to-right wipe between pages, the same as any site using view transitions. **Fixed** for Home to Safety (camera push, then marble dissolve). **Later** for the other pages.
+9. Two overlays, a menu and a separate search palette, for a task that is one idea. **Fixed**: one overlay.
+10. The room index, previous and next sat in a normal page footer and were easy to miss. **Fixed**: fixed corners of the frame.
+
+### The three Spline scenes, rendered and inspected
+
+Loaded in headless Chrome with `@splinetool/runtime` 2.0.225, listing every object and rendering from the default camera. **Two of the three are not what the brief's table assumed.**
+
+| File | What is really in it | Used? |
+|---|---|---|
+| `machine-figure.splinecode` (115 objects, 12 start events, 2 look-at events) | A glossy black humanoid with two dot-matrix "eyes" on a dark visor. The default scene has a light grey backdrop and a large **NEXBOT** logo (object `logo`). The face video appears as dots, not hexagons. Matcap-style materials. | Yes, as a lit still: logo hidden, background removed, turned toward the bust, rim light added. |
+| `chrome-objects.splinecode` (22 objects, 3 events) | **Not chrome instruments.** A small cute robot (objects `Cuerpo`, `Cabeza`, `Ears`, `Ojos`) on a cube, under a purple and pink spotlight, with a pink-to-blue gradient "Get in touch" button (`Button`, `Text`, `Botón`) that links to a third-party designer's LinkedIn profile. | **No.** Its palette breaks the brief, and the link is another person's. |
+| `type-layout.splinecode` (47 objects) | As described: giant outlined "TICK TOCK" (object `Tick Tock`, Mohave), a rotating "Scroll Down" badge, a globe icon, plus a prism-like glass cube and sparkle marks. | Reference only. The badge and globe are redrawn in SVG with our own words. |
+
+The chrome instruments on Home (spheres, a ring, a capsule) are modelled in code with a painted matcap.
+
+### Third-party requests (a rule of this site: none)
+
+Opening these scenes with Spline's runtime makes **requests to other companies' servers**: fonts from `fonts.gstatic.com` (named inside two of the files), the runtime's `.wasm` files from unpkg and Spline's CDN, and the Draco decoder from Google. Some can be redirected (`wasmPath`), but the font addresses are stored in the scene files. So **no Spline file or runtime is shipped**. The three `.splinecode` files were moved from `public/3d/` to `assets-src/3d/` so they are not published (they contain another person's LinkedIn link and Google font addresses).
+
+### Licences and credits (please confirm)
+
+- Spline's documentation says community files are **CC BY 4.0**; its terms name a "Standard Commercial License". CC BY needs the creator credited. The files carry **no creator or licence text**, so I cannot name creators.
+- `machine-figure` shows a NEXBOT logo, and Spline's community page lists a scene called "NEXBOT - robot character concept". I could not confirm it is the same file. **Please send me the Spline Community link for each file you used** so the footer can credit the right creator. The footer currently says "NEXBOT robot character concept, from the Spline Community (CC BY 4.0)", which is my best guess.
+- Spline's terms require account holders to be 18 or older. Anyone exporting from Spline needs to meet that.
+- Marble bust: Poly Haven `marble_bust_01`, **CC0** (no credit needed; credited anyway). Downloaded at 1K, compressed with meshopt and WebP to 352 KB as `public/3d/marble-bust.glb`.
+
+### One WebGL engine at a time
+
+I used a hybrid, not either option in the brief:
+
+- **Live:** one three.js renderer draws the bust, the LED floor and the chrome instruments, with a grain, colour-split and vignette pass.
+- **Offline:** the figure is rendered once from the Spline scene into a lit transparent still (`src/assets/figure.webp`). Its eyes are a small HTML dot overlay that follows the cursor.
+- **Why:** the figure and the bust must be on screen together, so "Spline per page plus three.js only where the bust appears" cannot work. The Spline runtime also needs the third-party requests above.
+- **The transition** creates its own WebGL context only after the scene's context has been destroyed, so there is never more than one.
+- **To make the figure live** (turning its head and eyes), export the figure's objects from Spline as GLB. That would let the three.js scene host it. This needs your decision and your Spline account.
+- Capture tools (`tools/`): render the figure, grade it, and render the scene stills. Chrome is driven directly; no server is started.
+
+### Decisions at this checkpoint
+
+- Display type is **Bebas Neue** (SIL OFL), not Mohave: Mohave's outlines show internal overlap lines in K, W, N and G at this size.
+- Headline: outline lines draw in, then "Question it." fills solid. Only the Home hero and the pillar words use outline type at large sizes.
+- Bottom-of-frame controls sit over a soft fade so they never fight page text.
+- Not run in this pass: Lighthouse (it needs a local server, and the machine was low on memory), real-device checks, and the Safety page's marble texture. Those come after your feedback.
+
 ## To do
 
 - [ ] **Proposal PDF.** Add `public/proposal.pdf` (personal contact details removed). Until then the Library page says "coming soon".

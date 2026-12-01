@@ -44,9 +44,14 @@ export const pageMeta: Record<string, { title: string; description: string }> = 
 
 export const hero = {
   lines: ['Build it.', 'Ship it.', 'Question it.'],
+  quote: ['Before we build with it, we', 'question', 'it.'],
   sub: 'A free, six-week AI workshop for teens, led by teens. Ethics first.',
-  facts: ['Free', 'Ages 13–18', '6 Tuesdays', 'Summer 2027', 'Burch Library'],
-  art: 'Three glass shapes in a dim room: a ring for Ethics in front, a faceted gem for Knowledge and a rounded block for Building behind it.',
+  facts: ['Free', 'Ages 13–18', '6 Tuesdays', 'Summer 2027 (proposed)', 'Burch Library'],
+  badge: 'Ethics first ✦ Scroll ✦ Ethics first ✦ Scroll ✦ ',
+  badgeLabel: 'Scroll to the three pillars',
+  art: 'A marble bust and a dark robot figure face each other across a black gallery, with chrome shapes drifting between them.',
+  between: ['The machine is fast.', 'Judgment is ours.'],
+  every: ['Every teen leaves with one thing the AI got', 'wrong', '.'],
 };
 
 export const pillars = [
@@ -406,7 +411,7 @@ export const footer = {
     'This site uses no cookies, analytics, or trackers, and collects no information.',
   ],
   promiseTitle: 'Our safety promise',
-  credits: 'Built with Astro, three.js and Lenis (MIT). Type: Inter, Newsreader and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
+  credits: 'Marble bust: “marble_bust_01” from Poly Haven (CC0). Robot figure: NEXBOT robot character concept, from the Spline Community (CC BY 4.0), shown here as a still with its logo removed and lighting adjusted. Built with Astro, three.js and Lenis (MIT). Type: Mohave, Instrument Serif, Inter and IBM Plex Mono (SIL Open Font License). AI tools helped write this site’s code and draft its text.',
   accessibility: 'Accessibility statement',
   contact: 'Contact',
   source: 'Source on GitHub',
