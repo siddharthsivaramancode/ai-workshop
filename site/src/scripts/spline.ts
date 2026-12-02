@@ -9,16 +9,16 @@ type App = {
   findObjectByName(n: string): { visible: boolean; color?: string } | undefined;
   getAllObjects(): { name: string; type?: string; color?: string }[];
 };
-type Config = { file: string; zoom?: number; hide?: string[]; lights?: string[]; light?: string };
+type Config = { spin?: string[]; file: string; zoom?: number; hide?: string[]; lights?: string[]; light?: string };
 
 // The owner lifted "show exactly as they are": each scene is fitted to the site's palette.
 const SCENES: Record<string, Config> = {
   // A pipeline toy: left as designed; the frame greys its purple glow.
   'data-flow': { file: 'data-flow' },
   // A grey Earth: backdrop cleared so the page's black shows, zoomed out so the whole globe fits a small frame.
-  'earth-globe': { file: 'earth-globe', zoom: 0.76 },
+  'earth-globe': { file: 'earth-globe', zoom: 1.2, spin: ['Sphere'] },
   // An orange AI chip: unknown logo hidden, lights made white (the frame greys the rest), zoomed out a little.
-  'earth-clouds': { file: 'earth-clouds', zoom: 0.82, hide: ['logo'], lights: ['Point Light'] },
+  'earth-clouds': { file: 'earth-clouds', zoom: 0.95, spin: ['ai chip ', 'stand '], hide: ['logo'], lights: ['Point Light'] },
   // The little bot: its "Get in touch" button (which linked to someone else's page) is hidden, lights white.
   cute: { file: 'chrome-objects', hide: ['Button', 'Text', 'Botón'], lights: ['Spot Light'] },
 };
@@ -116,6 +116,32 @@ async function start(frame: HTMLElement) {
       };
       addEventListener('pointermove', forward, { passive: true });
       active.off = () => removeEventListener('pointermove', forward);
+    }
+    if (cfg.spin) {
+      // Drag to turn the model, with a little glide after letting go. The pointer also tilts the stage in 3D.
+      const objs = cfg.spin.map((n) => { try { return app.findObjectByName(n); } catch { return null; } }).filter(Boolean) as { rotation: { y: number } }[];
+      let down = false, lastX = 0, vel = 0, raf = 0;
+      const tick = () => {
+        if (!down) vel *= 0.94;
+        if (Math.abs(vel) > 0.0004) { objs.forEach((o) => { o.rotation.y += vel; }); raf = requestAnimationFrame(tick); } else raf = 0;
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      const onDown = (e: PointerEvent) => { down = true; lastX = e.clientX; canvas.setPointerCapture?.(e.pointerId); };
+      const onMove = (e: PointerEvent) => {
+        const r = canvas.getBoundingClientRect();
+        canvas.style.transform = `perspective(900px) rotateY(${(((e.clientX - r.left) / r.width) - 0.5) * 8}deg) rotateX(${(0.5 - ((e.clientY - r.top) / r.height)) * 6}deg)`;
+        if (!down) return;
+        vel = (e.clientX - lastX) * 0.006; lastX = e.clientX; kick();
+      };
+      const onUp = () => { down = false; kick(); };
+      const onLeave = () => { canvas.style.transform = ''; };
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+      canvas.addEventListener('pointerleave', onLeave);
+      canvas.style.cursor = 'grab';
+      active.off = () => { cancelAnimationFrame(raf); };
     }
     frame.classList.add('live');
     frame.dataset.state = 'live';
