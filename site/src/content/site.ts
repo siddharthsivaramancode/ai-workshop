@@ -21,9 +21,9 @@ export const meta = {
   motto: 'Build it. Ship it. Question it.',
   fullTitle: 'Coworkshop: Build It. Ship It. Question It. A Teen AI Ethics Workshop',
   status: 'Proposed to the Burch Library. Pending approval.',
-  dates: 'Tuesdays, June 1 to July 6, 2027',
+  dates: 'March through August 2027',
   datesNote: 'Proposed, pending library approval',
-  time: '5:30–7:00 PM',
+  time: '2:00–3:30 PM',
   length: 'Sessions run about 70 minutes. Demo day runs about 75.',
   place: 'Lucius E. and Elsie C. Burch, Jr. Library',
   address: '501 Poplar View Parkway, Collierville, TN 38017',
@@ -31,7 +31,7 @@ export const meta = {
 
 export const pages = [
   { path: '/', nav: 'Home', title: 'Home', blurb: 'What the workshop is, on one screen.', points: ['Three pillars', 'Five safety promises', 'Quick facts'] },
-  { path: '/program', nav: 'Program', title: 'The Program', blurb: 'Six weeks, session by session.', points: ['Six sessions', 'The 4 habits', 'What “shipped” means'] },
+  { path: '/program', nav: 'Program', title: 'The Program', blurb: 'Six sessions, one a month.', points: ['Six sessions', 'The 4 habits', 'What “shipped” means'] },
   { path: '/safety', nav: 'Safety & Ethics', title: 'Safety & Ethics', blurb: 'Age rules, supervision, privacy and honesty, with sources.', points: ['Tool age rules', 'Adult supervision', 'Privacy rules'] },
   { path: '/families', nav: 'Families', title: 'For Families', blurb: 'What to expect if your teen joins.', points: ['Permission forms', 'Devices and accounts', 'Family questions'] },
   { path: '/library', nav: 'Library', title: 'For the Library', blurb: 'Logistics, what we need, and what we are asking.', points: ['Spec sheet', 'Co-sponsorship request', 'Contact'] },
@@ -40,8 +40,8 @@ export const pages = [
 ] as const;
 
 export const pageMeta: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Coworkshop: Build It. Ship It. Question It.', description: 'A free, six-week AI workshop for teens 13–18, led by teens and proposed to the Burch Library in Collierville, TN. Ethics first.' },
-  '/program': { title: 'The Program | Coworkshop', description: 'Six sessions: how AI works, where it fails, and building one small website. Every week has an AI Checkpoint on ethics.' },
+  '/': { title: 'Coworkshop: Build It. Ship It. Question It.', description: 'A free, six-session AI workshop for teens 13–18, led by teens and proposed to the Burch Library in Collierville, TN. Ethics first.' },
+  '/program': { title: 'The Program | Coworkshop', description: 'Six sessions: how AI works, where it fails, and building one small website. Every session has an AI Checkpoint on ethics.' },
   '/safety': { title: 'Safety & Ethics | Coworkshop', description: 'Tool age rules with sources, adult supervision, what teens may build, privacy rules, and what happens if something goes wrong.' },
   '/families': { title: 'For Families | Coworkshop', description: 'What parents can expect: permission forms, devices, the accounts teens create, and answers to family questions.' },
   '/library': { title: 'For the Library | Coworkshop', description: 'Spec sheet for Burch Library staff: logistics, what we need, our co-sponsorship request and contact.' },
@@ -53,8 +53,8 @@ export const pageMeta: Record<string, { title: string; description: string }> = 
 export const hero = {
   lines: ['Build it.', 'Ship it.', 'Question it.'],
   quote: ['Before we build with it, we', 'question', 'it.'],
-  sub: 'A free, six-week AI workshop for teens, led by teens. Ethics first.',
-  facts: ['Free', 'Ages 13–18', '6 Tuesdays', 'Summer 2027 (proposed)', 'Burch Library'],
+  sub: 'A free, six-session AI workshop for teens, led by teens. Ethics first.',
+  facts: ['Free', 'Ages 13–18', '6 sessions', 'Spring–summer 2027 (proposed)', 'Burch Library'],
   badge: 'Ethics first ✦ Scroll ✦ Ethics first ✦ Scroll ✦ ',
   badgeLabel: 'Scroll to the three pillars',
   art: 'A marble bust and a dark robot figure face each other across a black gallery, with chrome shapes drifting between them.',
@@ -170,7 +170,7 @@ export const habits = [
   { name: 'Explain-back', text: 'No AI code goes in until you can explain it out loud.' },
   { name: 'Tutor mode', text: 'Ask for hints first, full code second.' },
   { name: 'Pair up', text: 'Partners review each other’s work. Leaders never take over a teen’s keyboard.' },
-  { name: 'Prompt journal', text: 'Each week, write what you asked, what came back and what broke.' },
+  { name: 'Prompt journal', text: 'Each session, write what you asked, what came back and what broke.' },
 ];
 
 export const shipped = [
@@ -180,8 +180,8 @@ export const shipped = [
 ];
 
 export const program = {
-  h1: 'Six weeks, one website, a lot of questions',
-  intro: 'Session 1 teaches the ideas in depth. Every later week reuses them. Press 1–6 to switch sessions.',
+  h1: 'Six sessions, one website, a lot of questions',
+  intro: 'Session 1 teaches the ideas in depth. Every later session reuses them. Press 1–6 to switch sessions.',
   switcherLabel: 'Sessions',
   fields: { lesson: 'Main lesson', checkpoint: 'AI Checkpoint', lab: 'Build Lab', able: 'You’ll leave able to' },
   rhythmTitle: 'How sessions 2–5 run',
@@ -298,10 +298,10 @@ export const families = {
   ],
   expectTitle: 'What to expect',
   expect: [
-    ['Six Tuesdays', `${meta.dates}, ${meta.time}. Proposed, pending library approval.`],
+    ['Six sessions', `${meta.dates}, ${meta.time}, once a month. Proposed, pending library approval.`],
     ['A small group', '10 to 15 teens, working side by side in pairs, each on their own website.'],
     ['Demo day', 'Families are invited to the last session, where each teen shows their site.'],
-    ['Homework', 'Short: finish a feature or write a journal entry. In week 1, teens finish their first page at home.'],
+    ['Homework', 'Short: finish a feature or write a journal entry. In session 1, teens finish their first page at home.'],
   ],
   formsTitle: 'Permission forms',
   forms: [
@@ -311,7 +311,7 @@ export const families = {
   formsNote: 'The forms are not ready yet. We are asking the library to help hold them.',
   devicesTitle: 'Devices',
   devices: ['Bring a charged personal laptop if you can.', 'School-managed Chromebooks often block the tools we need.', 'We are asking the library about loaner laptops. They are not confirmed.', 'Nothing gets installed. Everything runs in the web browser.'],
-  accountsTitle: 'Accounts your teen creates, before week 1',
+  accountsTitle: 'Accounts your teen creates, before session 1',
   accounts: [
     ['GitHub (13+)', 'Pick a username that is not their real name, because it becomes part of their public web address. Turn on “Keep my email addresses private.”'],
     ['ChatGPT (13+, your permission under 18)', 'The default AI helper. A Gemini teen account can be used for learning instead if that suits your family.'],
@@ -321,7 +321,7 @@ export const families = {
 
 export const library = {
   h1: 'Spec sheet for Burch Library staff',
-  intro: 'A free, peer-led program we are proposing for summer 2027. No fee requested.',
+  intro: 'A free, peer-led program we are proposing for spring and summer 2027. No fee requested.',
   specTitle: 'The program',
   spec: [
     ['Title', meta.fullTitle],
@@ -330,8 +330,8 @@ export const library = {
     ['Fee requested', 'None'],
     ['Who', 'Teens 13–18 (middle and high school). Beginners welcome.'],
     ['Group size', 'Minimum 10, maximum 15'],
-    ['When (proposed)', `${meta.dates}, ${meta.time}. Pending library approval.`],
-    ['Length', `6 weekly sessions. ${meta.length}`],
+    ['When (proposed)', `${meta.dates}, ${meta.time}, once a month. Pending library approval.`],
+    ['Length', `6 monthly sessions. ${meta.length}`],
     ['Where', `Burch Library, ${meta.address}`],
     ['Leaders', 'Siddharth and Sai, high-school students'],
     ['Adult sponsor', 'Not chosen yet. We ask for the library’s guidance.'],
@@ -404,7 +404,7 @@ export type Faq = { q: string; a: string; href: string; family?: boolean };
 
 export const faqs: Faq[] = [
   { q: 'How much does it cost?', a: 'Nothing. The workshop is free and we request no fee.', href: '/library', family: true },
-  { q: 'When and where is it?', a: `Proposed: ${meta.dates}, ${meta.time}, at the Burch Library, ${meta.address}. Pending library approval.`, href: '/library' },
+  { q: 'When and where is it?', a: `Proposed: ${meta.dates}, ${meta.time}, once a month, at the Burch Library, ${meta.address}. Pending library approval.`, href: '/library' },
   { q: 'Is it approved?', a: 'No. It is proposed to the Burch Library and pending approval. Dates and details may change.', href: '/library' },
   { q: 'Who can join?', a: 'Teens 13–18, middle and high school. Beginners are welcome. We need at least 10 and take at most 15.', href: '/families', family: true },
   { q: 'Is there an adult in the room?', a: 'An adult sponsor will be at every session, following library requirements. The sponsor is not confirmed yet; we are working with the library on it.', href: '/safety#supervision', family: true },
